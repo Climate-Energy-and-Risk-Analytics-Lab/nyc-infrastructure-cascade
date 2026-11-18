@@ -1,0 +1,31 @@
+{
+ "script": "week34_sim_shared_noise_v1",
+ "target": "syn2_t580w24_wl2p439",
+ "neighbour": "syn2_t25w17_wl2p408",
+ "runs": 600,
+ "target_entropy": 0.08890378694342416,
+ "loss": {
+  "split-half of the target": 0.08956362518085119,
+  "lookup neighbour, same seeds": 0.09059075177795126,
+  "lookup neighbour, different seeds": 0.09032007901801724,
+  "target storm, independent replicate": 0.08968317139548
+ },
+ "above_entropy": {
+  "split-half of the target": 0.0006598382374270323,
+  "lookup neighbour, same seeds": 0.0016869648345270993,
+  "lookup neighbour, different seeds": 0.0014162920745930813,
+  "target storm, independent replicate": 0.0007793844520558452
+ },
+ "boot_diff_minus_same": {
+  "mean": 0.00013849886009014388,
+  "p05": -0.000924567932891069,
+  "p95": 0.0013513240083164791,
+  "share_positive": 0.56
+ },
+ "boot_replicate_minus_same": {
+  "mean": -0.0006700175963128949,
+  "p05": -0.001506099928379103,
+  "p95": 0.00043837294446447757,
+  "share_positive": 0.11333333333333333
+ }
+}

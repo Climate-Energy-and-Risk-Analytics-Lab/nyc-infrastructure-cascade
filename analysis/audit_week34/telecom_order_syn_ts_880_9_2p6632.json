@@ -1,0 +1,19 @@
+{
+ "script": "week34_sim_telecom_order_v1",
+ "storm": "syn_ts_880_9_2p6632",
+ "runs": 8,
+ "git_head": "1b876d6",
+ "dead_sets": 32,
+ "orders": 6,
+ "differs": 0,
+ "largest_spread": 0,
+ "crashes_added_median": 112.0,
+ "crashes_added_max": 442,
+ "settings": {
+  "rho": 0.6,
+  "crash_factor": 3.0,
+  "surge_peak": 1.5,
+  "surge_tau_h": 12.0,
+  "max_spill_hops": 2
+ }
+}

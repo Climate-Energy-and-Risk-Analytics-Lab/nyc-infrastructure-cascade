@@ -1,0 +1,50 @@
+{
+ "instant": {
+  "seconds": 11.3,
+  "jobs": 3,
+  "workers": 1,
+  "at": "2026-11-17 20:46:49"
+ },
+ "smoke": {
+  "seconds": 50.3,
+  "jobs": 5,
+  "workers": 5,
+  "at": "2026-11-17 20:47:43"
+ },
+ "pilot_n200": {
+  "seconds": 1390.3,
+  "jobs": 5,
+  "workers": 5,
+  "at": "2026-11-17 21:11:01"
+ },
+ "anatomy": {
+  "seconds": 195.7,
+  "jobs": 2,
+  "workers": 5,
+  "at": "2026-11-17 21:14:17"
+ },
+ "telecom": {
+  "seconds": 14.8,
+  "jobs": 2,
+  "workers": 5,
+  "at": "2026-11-17 21:14:31"
+ },
+ "shared_sim": {
+  "seconds": 699.1,
+  "jobs": 8,
+  "workers": 5,
+  "at": "2026-11-17 21:26:10"
+ },
+ "shared_score": {
+  "seconds": 5.3,
+  "jobs": 1,
+  "workers": 1,
+  "at": "2026-11-17 21:26:19"
+ },
+ "assemble": {
+  "seconds": 0.1,
+  "jobs": 1,
+  "workers": 1,
+  "at": "2026-11-17 21:26:20"
+ }
+}
