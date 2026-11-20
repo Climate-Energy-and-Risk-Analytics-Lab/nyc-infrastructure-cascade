@@ -8,6 +8,55 @@ Predicting flood-induced cascading failures across NYC critical infrastructure u
 
 ---
 
+## AGU26 poster NH21E-2754
+
+**From Storm Footprints to Systemic Failure: CascadeGNN for Modeling Flood-Driven Infrastructure Cascades in New York City**
+
+Tanmay Jain, Jesse Litvin, Gwyneth Nolde, Yuzhang Lin, Yuki Miura
+AGU Annual Meeting 2026, abstract NH21E-2754
+
+This branch holds the code and the score files behind the poster: a Monte Carlo simulator of flood-driven cascading failures across 6,231 New York City infrastructure sites (power, telecom, water, fuel, subway, hospitals), and CascadeGNN, a graph neural network trained on the simulator's output that maps a storm's flood map to each site's probability of failure. The sections after this one describe the project as of Week 6 and predate the poster.
+
+### What each folder holds
+
+| Folder | Contents |
+|---|---|
+| `src/` | The pipeline: data download, graph construction, flood overlay, the cascade simulator (`src/simulation/`), the models (`src/gnn/`) |
+| `scripts/` | One script per experiment, named by week. Each table script states its predictions, written before the runs, in its header |
+| `hpc/` | Slurm job files used for the training and scoring campaigns |
+| `config/` | Simulator and model settings |
+| `data/graph_v1_frozen/` | The infrastructure graph every experiment uses |
+| `data/flood/` | Flood depth and arrival time at each site, per storm |
+| `data/hpc_results_aug2026/` | Score files (one JSON per trained model), training histories and job logs |
+| `analysis/` | Result tables built from the score files; `analysis/audit_week34/` is the simulator audit |
+| `reports/` | Notes and slide decks |
+| `tests/` | Unit tests for the within-system cascade rules |
+
+### Reproduce
+
+No training or GPU is needed. The command reads tracked JSON files and rewrites a results file that should come out byte-identical to the tracked one (`git status` stays clean).
+
+| Poster number | Command | Where it appears |
+|---|---|---|
+| One-rule sensitivity range, -71% to +69% (5 storms, 200 paired runs) | `python scripts/week34_assemble_results_v1.py --dir analysis/audit_week34` | `analysis/audit_week34/RESULTS_week34_audit_v1.md`, section 4: -71.1 % with SCADA links off, +69.3 % when external sites may flood |
+
+The other poster numbers are stored in the tracked score files; no script in this branch prints them. All are at 96 h for model `a1a_lognormal_l1` on the 13 test storms, as the mean of the two starts (`_s1`, `_s2`), for the static cell (`static_plain`) and the timed cell (`arrival_timing`).
+
+| Poster number | File under `data/hpc_results_aug2026/` | Field, per storm under `test_per_scenario` |
+|---|---|---|
+| CascadeGNN mean absolute error, mean and worst storm | `gnn_fragility_numbers_v1/e2e_a1a_lognormal_l1_<cell>_s<1,2>.json` | `model.mae_all_per_t`, last entry, times 100 |
+| Flood damage alone | same files | `b0_fragility.mae_all_per_t`, last entry, times 100 |
+| Simulator split-half | same files | `floor_split_half.mae_all_per_t`, last entry, times 100 |
+| Nearest-storm lookup, mean, worst storm, and storms where it is closer | `gnn_direct_numbers_v1/direct_<cell>_n50_s1.json` | `b1_lookup.mae_all_per_t`, last entry, times 100 |
+| Time per forward pass | the four `e2e_a1a_lognormal_l1_*` files | `speed_ms_per_pass` (top level) |
+| Storm `syn_ts_258_9_3p0022`: flooded sites and expected failures by 96 h | `gnn_fragility_numbers_v1/e2e_a1a_lognormal_l1_static_plain_s1.json` | `n_wet`; `model.true_count_per_t`, last entry |
+
+### Data sources and credit
+
+Telecom sites derive from OpenCelliD (CC BY-SA 4.0); gas stations from OpenStreetMap contributors (ODbL). Flood maps come from the lab's GISSR model and from GeoClaw; the flood models themselves are not part of this repository.
+
+---
+
 ## Overview
 
 This project models cascading failures across six interdependent urban infrastructure systems — power, water, telecom, subway, hospitals, and fuel — under three NYC DEP flood scenarios. The pipeline combines physics-based simulation with graph neural networks following the I³ framework.
