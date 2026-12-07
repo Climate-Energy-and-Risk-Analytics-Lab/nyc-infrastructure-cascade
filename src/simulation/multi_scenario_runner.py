@@ -237,6 +237,10 @@ def run_scenario(scenario_name, nodes_gdf, buffer_config, power_coupling=None):
                                       "(allow_power_coupling in the dynamic-forcing config, or DYNAMIC_ALLOW_POWER_COUPLING=1)")
         if dyn.mode == "static_onset":
             raise NotImplementedError("static_onset with the power-coupling arm is not defined")
+        if dyn.tpeak_shift_h or dyn.intra_origin_shift_h or float(os.environ.get("DYNAMIC_ARRIVAL_SHIFT_H", "0")):
+            # his snapshots are tied to the unshifted storm peak; t_peak here already includes DYNAMIC_TPEAK_SHIFT_H
+            raise NotImplementedError("shift studies (DYNAMIC_ARRIVAL_SHIFT_H, DYNAMIC_TPEAK_SHIFT_H, DYNAMIC_INTRA_ORIGIN_SHIFT_H) "
+                                      "with the power-coupling arm are not defined")
         if power_coupling["lib"].resolve(scenario_name) is None:
             raise ValueError(f"{scenario_name} is not in the three-snapshot power library; "
                              "refusing to run a timed coupled arm that would fall back to legacy power seeding")

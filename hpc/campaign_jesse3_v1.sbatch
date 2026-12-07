@@ -7,7 +7,7 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=8GB
-#SBATCH --time=02:00:00
+#SBATCH --time=01:30:00
 #SBATCH --requeue
 #SBATCH --output=logs/jesse3-v1-%A_%a.out
 #
