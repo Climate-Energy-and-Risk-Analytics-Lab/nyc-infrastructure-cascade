@@ -76,8 +76,20 @@ w("| Horizon | Previous version | Jesse's power layer | Change |")
 w("|---|---|---|---|")
 for h in (6, 24, 48, 96):
     w(f"| by {h} h | {tot[h][0]:,.0f} | {tot[h][1]:,.0f} | {pct((tot[h][1] - tot[h][0]) / tot[h][0])} |")
+nmin = min(S[s]["runs"] for s in order)
+def run_sum(key):
+    """change summed over storms, run by run, on the runs every storm has: the storms share their random draws, so the runs are the sample"""
+    d = sum(np.array(S[s][key]["jesse3"][:nmin]) - np.array(S[s][key]["legacy"][:nmin]) for s in order)
+    base = sum(np.mean(S[s][key]["legacy"][:nmin]) for s in order)
+    return d.mean() / base, 1.96 * d.std(ddof=1) / np.sqrt(nmin) / base
+r6, r96 = run_sum("totals_6"), run_sum("totals_96")
+same = [s for s in order if f(s, 96, "runs_higher") == 0 and f(s, 96, "runs_lower") == 0]
 w(f"\nSum over the {len(order)} storms of the mean number of failed sites per run. "
-  f"By 6 h the count is lower in {sum(f(s, 6, 'change') < 0 for s in order)} of {len(order)} storms; by 96 h it is lower in {sum(f(s, 96, 'change') < 0 for s in order)} and higher in {sum(f(s, 96, 'change') > 0 for s in order)}.\n")
+  f"By 6 h the count is lower in {sum(f(s, 6, 'change') < 0 for s in order)} of {len(order)} storms and unchanged in {sum(f(s, 6, 'change') == 0 for s in order)}; "
+  f"by 96 h it is lower in {sum(f(s, 96, 'change') < 0 for s in order)}, higher in {sum(f(s, 96, 'change') > 0 for s in order)} and unchanged in {sum(f(s, 96, 'change') == 0 for s in order)} "
+  f"({len(same)} storms have no power exposure and an empty state in his runs, and every run is identical in the two versions).\n")
+w(f"The storms share their random draws (run i uses the same flood, buffer and power draws in every storm), so the storms are not independent samples and the runs are. "
+  f"On the first {nmin} runs of every storm, the change of the sum over storms is {pct(r6[0])} +- {100 * r6[1]:.1f} points by 6 h and {pct(r96[0])} +- {100 * r96[1]:.1f} points by 96 h.\n")
 w("By storm size (thirds of the storms, smallest to largest):\n")
 w("| Storms | Flood-failed sites | Direct power failures, previous rule | Power nodes out in Jesse's run | Change by 6 h | Change by 96 h | Spread of the 96-h count (sd), previous -> Jesse |")
 w("|---|---|---|---|---|---|---|")
@@ -136,12 +148,30 @@ if R["arrival"]:
 
 w("## 6. Two settings checked\n")
 for s, r in R["floor0"].items():
-    w(f"- **Landing his peak state at the peak instead of 6 h after it**, {s}, {r['runs']} runs: by 6 h {r['failed_by']['6']['base']:.0f} -> {r['failed_by']['6']['variant']:.0f} ({pct(r['failed_by']['6']['rel'])}), "
-      f"by 24 h {pct(r['failed_by']['24']['rel'])}, by 96 h {r['failed_by']['96']['base']:.0f} -> {r['failed_by']['96']['variant']:.0f} ({pct(r['failed_by']['96']['rel'])}).")
+    al = r["against_legacy"]
+    w(f"- **Landing his peak state at the peak instead of 6 h after it**, {s}, {r['runs']} runs. Change against the previous version with the 6-h floor / without it: "
+      f"by 6 h {pct(al['6']['base_rel'])} / {pct(al['6']['variant_rel'])}, by 24 h {pct(al['24']['base_rel'])} / {pct(al['24']['variant_rel'])}, "
+      f"by 48 h {pct(al['48']['base_rel'])} / {pct(al['48']['variant_rel'])}, by 96 h {pct(al['96']['base_rel'])} / {pct(al['96']['variant_rel'])}.")
 for s, r in R["njnet"].items():
     w(f"- **His run with the New Jersey network**, {s}, {r['runs']} runs: his power state differs in {r['runs_with_different_power_state']} of these runs and the simulated outcome by 96 h in {r['runs_with_any_site_difference_96']}; "
       f"mean failed by 96 h {r['failed_by']['96']['base']:.1f} -> {r['failed_by']['96']['variant']:.1f}. Over the whole library the two versions of his state differ in {diff_nj} of {len(rows_b):,} runs. "
       "With the same draws and the same power state the simulator gives the same record, so the two libraries can differ in those runs only.")
+
+# ---- the Week 20 campaign with the earlier, peak-only library (tracked summary, 1,000 runs, 23 storms) ---------
+prev = {r["scenario"][4:]: r for r in csv.DictReader(open("analysis/legacy_vs_jesse_v1/comparison_summary_v1.csv"))}
+both = [s for s in order if s in prev]
+if both:
+    w("\n## 6b. Against the Week 20 campaign (earlier peak-only library, 1,000 runs per storm, `analysis/legacy_vs_jesse_v1`)\n")
+    w("| Storm | Week 20: previous version -> earlier library, by 96 h | spread ratio | This pilot: previous version -> 23 Nov batch, by 96 h | spread ratio |"); w("|---|---|---|---|---|")
+    agree = 0
+    for s in both:
+        q = prev[s]; ml, mj = float(q["mean_legacy"]), float(q["mean_jesse"])
+        agree += np.sign(mj - ml) == np.sign(f(s, 96, "change"))
+        if S[s].get("tier") == "focus":
+            w(f"| {s} | {ml:.0f} -> {mj:.0f} ({pct((mj - ml) / ml)}) | {float(q['sigma_ratio']):.1f} | {f(s, 96, 'legacy'):.0f} -> {f(s, 96, 'jesse3'):.0f} ({pct(f(s, 96, 'rel'))} +- {100 * f(s, 96, 'ci') / f(s, 96, 'legacy'):.1f}) | "
+              f"{f(s, 96, 'sd_jesse3') / f(s, 96, 'sd_legacy'):.1f} |")
+    w(f"\nThe sign of the 96-h change agrees in {int(agree)} of the {len(both)} storms that both have (the six listed were run here at {S[both[0]]['runs'] if S[both[0]].get('tier') == 'focus' else 150} runs, the others at 40). "
+      "The two libraries are different batches of his model (different depths, bus ties and Staten Island rule), so this compares the pattern, not the numbers.\n")
 
 # ---- predictions --------------------------------------------------------------------------------------------
 w("\n## 7. Predictions\n")
@@ -150,13 +180,15 @@ n_low6 = sum(f(s, 6, "change") < 0 for s in exposed); rel6 = np.array([100 * f(s
 w(f"| A1 | By 6 h lower in at least 80 % of storms with power exposure, typically -5 % to -25 % | lower in {n_low6} of {len(exposed)}; middle 80 % of storms {np.percentile(rel6, 10):+.0f} % to {np.percentile(rel6, 90):+.0f} % | "
   f"{'held' if n_low6 >= 0.8 * len(exposed) else 'missed'} |")
 n_in = sum(abs(f(s, 96, "rel")) <= 0.05 for s in small_state); n_up = sum(f(s, 96, "change") > 0 for s in top10)
-w(f"| A2 | By 96 h within +-5 % where his state is small (at least 80 % of those storms); higher in at least 7 of the 10 storms with the largest state | within +-5 % in {n_in} of {len(small_state)}; higher in {n_up} of 10 | "
+n_firm = sum(f(s, 96, "change") - f(s, 96, "ci") > 0 for s in top10)
+w(f"| A2 | By 96 h within +-5 % where his state is small (at least 80 % of those storms); higher in at least 7 of the 10 storms with the largest state | within +-5 % in {n_in} of {len(small_state)}; higher in {n_up} of 10, "
+  f"with an interval that excludes zero in {n_firm} of them (these storms share their draws, so this is close to one result seen ten times) | "
   f"{'held' if n_in >= 0.8 * len(small_state) and n_up >= 7 else ('partly held' if n_in >= 0.8 * len(small_state) or n_up >= 7 else 'missed')} |")
 pw_all = sum(S[s]["power_96"]["all"]["jesse3"] - S[s]["power_96"]["all"]["legacy"] for s in top10); pw_si = sum(S[s]["power_96"]["staten_island"]["jesse3"] - S[s]["power_96"]["staten_island"]["legacy"] for s in top10)
 lead = max(bs10, key=bs10.get)
 w(f"| A3 | In those 10 storms the extra failures are mostly outside power, telecom first; at least half of the extra failed power nodes are on Staten Island | change summed over the 10 storms: "
   + ", ".join(f"{k} {v:+.0f}" for k, v in bs10.items()) + f"; power nodes {pw_all:+.1f} in all, Staten Island {pw_si:+.1f} | "
-  f"{'held for the systems' if lead == 'telecom' else 'missed for the systems'}; the power part was mis-stated: power failures fall on net, Staten Island is the only place they rise |")
+  f"{'held for the systems' if lead == 'telecom' else 'missed for the systems'}; the power part was mis-stated: failed power nodes fall on net, with a gain on Staten Island and a larger loss elsewhere |")
 n_sd = sum(f(s, 96, "sd_jesse3") >= 1.2 * f(s, 96, "sd_legacy") for s in top10)
 w(f"| A4 | Spread of the 96-h count at least 1.2 times wider in the 10 largest | wider by that much in {n_sd} of 10 | {'held' if n_sd >= 7 else 'missed'} |")
 if "syn2_t580w24_wl2p439" in S:

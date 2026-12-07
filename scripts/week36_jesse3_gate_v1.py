@@ -2,7 +2,8 @@
 
   G1  the loader reproduces Jesse's own per-node failure counts, every storm, node and snapshot, both batches
   G2  the library's 71 storms are exactly the storms of the two depth tables (the determinism-control replicate
-      syn_ts_810_14 included), and every one has a timing row
+      syn_ts_810_14 included), and every one has a timing row; G2b: no failure in his runs is stamped before a
+      storm's onset (19 storms peak less than 12 h after onset; his -12 h snapshot is empty there)
   G3  the join is the Week 19 one: 121 project power nodes, 101 of them not external; every power node the legacy
       flood rule can fail in any storm is inside the join (so the coupled arm leaves no legacy power seed behind)
   G4  with the coupling off, the new wrapper gives the records of scripts/gissr48_label_run_v1.py (static and arrival)
@@ -70,6 +71,15 @@ ours = set(lib.scenarios)
 verdict("G2", ours == set(cols) and ours == set(summ.scenario) and len(ours) == 71 and len(set(lib.scenarios.values())) == 71,
         f"library {len(ours)} storms, depth tables {len(cols)}, timing table {summ.scenario.nunique()}; "
         f"only in library {sorted(ours - set(cols))[:3]}, only in depth tables {sorted(set(cols) - ours)[:3]}")
+
+# a snapshot that falls before the storm's first hydrograph hour must be empty in his runs (the timed arm would have to move it)
+tp = dict(zip(summ.scenario, summ.t_peak_h)); early = []
+for sc, js in lib.scenarios.items():
+    for run in lib.runs(js):
+        if any(h < -tp[sc] - 1e-9 for h in run.values()):
+            early.append(sc); break
+verdict("G2b", not early, f"storms whose peak is under 12 h after onset: {sum(v < 12 for v in tp.values())}, under 6 h: {sum(v < 6 for v in tp.values())}; "
+        f"storms with a power failure stamped before onset: {early[:3] or 'none'}")
 
 # ---- G3 -------------------------------------------------------------------------------------------------
 from fragility import failure_probability_vectorized

@@ -18,7 +18,9 @@ Run i of the simulator is paired with run i of Jesse's batch (both have 1,000 ru
 generators (42 / 43) are the same in both arms, so legacy and jesse3 records of a storm are paired run by run.
 
 A storm that is not in Jesse's library, a covered node that still takes a flood seed, or a node of Jesse's state
-that is not failed by its hour stops the run (exit code 2). Depths are read from the two tracked depth tables.
+that is not failed by its hour stops the run. Depths are read from the two tracked depth tables, or with
+--depth-geojson from a frozen campaign's temp_nodes file (the 23 old storms on Torch, so the records pair with
+legacy_v1_n1000; the depth table is 0.105 m higher at one site, telecom_cluster_03042).
 
   python scripts/week36_jesse3_label_run_v1.py --scenario geoclaw_2026 --mode static --power jesse3 --n 20 --out /tmp/w36/static/jesse3
 """
@@ -45,6 +47,9 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--dyn-config", default="config/dynamic_forcing_gissr48_v1.yaml")
     ap.add_argument("--offsets", default="0 6 24 48 96 144 240 360")
+    ap.add_argument("--depth-geojson", default=None,
+                    help="read depths from a campaign temp_nodes geojson (property flood_depth_m) instead of the depth tables, so an "
+                         "old storm gets exactly the depths the frozen legacy campaign sampled (as in gissr48_label_run_v1.py)")
     a = ap.parse_args()
     coupled = a.power == "jesse3"
 
@@ -94,10 +99,17 @@ def main():
 
     nodes_gdf = gpd.read_file(msr.NODES_IN)
     col = f"flood_{a.scenario}_depth_m"; depth = None
-    for table in DEPTH_TABLES:
-        d = pd.read_csv(table, usecols=lambda c: c in ("node_id", col), float_precision="round_trip")
-        if col in d.columns:
-            depth = dict(zip(d["node_id"], d[col].fillna(0.0))); src_name = f"{Path(table).name}:{col}"
+    if a.depth_geojson:
+        if not Path(a.depth_geojson).exists():
+            sys.exit(f"STOP: missing depth geojson {a.depth_geojson}")
+        feats = json.load(open(a.depth_geojson))["features"]
+        depth = {f["properties"]["node_id"]: (f["properties"].get("flood_depth_m") or 0.0) for f in feats}
+        src_name = Path(a.depth_geojson).name
+    else:
+        for table in DEPTH_TABLES:
+            d = pd.read_csv(table, usecols=lambda c: c in ("node_id", col), float_precision="round_trip")
+            if col in d.columns:
+                depth = dict(zip(d["node_id"], d[col].fillna(0.0))); src_name = f"{Path(table).name}:{col}"
     if depth is None:
         sys.exit(f"STOP: no depth column {col} in {DEPTH_TABLES}")
     missing = int(nodes_gdf["node_id"].map(depth).isna().sum())

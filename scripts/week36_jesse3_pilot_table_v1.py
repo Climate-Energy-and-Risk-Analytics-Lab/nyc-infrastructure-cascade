@@ -99,6 +99,7 @@ def pair(storm, leg_path, jes_path, horizons=None):
                              "top_down": [(ids[i], round(float(fl[i]), 3), round(float(fj[i]), 3)) for i in np.argsort(dlt)[:8]]}
     out["cause_counts_per_run"] = {"legacy": {k: v / n for k, v in cl.items()}, "jesse3": {k: v / n for k, v in cj.items()}}
     out["totals_96"] = {"legacy": (TL <= 96).sum(1).tolist(), "jesse3": (TJ <= 96).sum(1).tolist()}
+    out["totals_6"] = {"legacy": (TL <= 6).sum(1).tolist(), "jesse3": (TJ <= 6).sum(1).tolist()}
     # runs grouped by how much of the grid is out in Jesse's run at the peak (project power nodes)
     k = np.array([len(x.dead_nodes) for x in st]); d6 = (TJ <= 6).sum(1) - (TL <= 6).sum(1); d96 = FJ.sum(1) - FL.sum(1)
     out["by_jesse_state"] = {name: {"runs": int(m.sum()), "change_6": float(d6[m].mean()) if m.any() else None, "change_96": float(d96[m].mean()) if m.any() else None,
@@ -145,6 +146,11 @@ for key, arm in (("floor0", "jesse3_floor0"), ("njnet", "jesse3_njnet")):
             A, B = (TA <= h).sum(1), (TB <= h).sum(1); m, e = ci(B - A)
             o["failed_by"][str(h)] = {"base": float(A.mean()), "variant": float(B.mean()), "change": m, "ci": e, "rel": float(m / A.mean())}
         o["runs_with_any_site_difference_96"] = int(((TA <= 96) != (TB <= 96)).any(1).sum())
+        Lf = find("focus", "static", "legacy")
+        if s in Lf:                                        # the same runs of the previous version, for scale
+            TL0, _, _, _ = load(Lf[s]); TL0 = TL0[:n]
+            o["against_legacy"] = {str(h): {"legacy": float((TL0 <= h).sum(1).mean()), "base_rel": float(((TA <= h).sum(1) - (TL0 <= h).sum(1)).mean() / (TL0 <= h).sum(1).mean()),
+                                            "variant_rel": float(((TB <= h).sum(1) - (TL0 <= h).sum(1)).mean() / (TL0 <= h).sum(1).mean())} for h in H}
         if key == "njnet":
             nj = ip.load_power_library("data/external/jesse_power_3snap", library="three_snapshot", batch="tanmay_v1_njnet")
             o["runs_with_different_power_state"] = int(sum(ip.sample_power_state(lib, join, s, i).dead_hours != ip.sample_power_state(nj, join, s, i).dead_hours for i in range(n)))
