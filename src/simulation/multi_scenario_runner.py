@@ -119,16 +119,30 @@ def load_power_coupling():
         pc["enabled"] = _env == "1"
     if os.environ.get("JESSE_DIR"):
         pc["jesse_dir"] = os.environ["JESSE_DIR"]
+    # Week 36: which of Jesse's libraries (env overrides for sbatch use, as above)
+    library = os.environ.get("POWER_LIBRARY", pc.get("library", "peak_only"))
+    batch = os.environ.get("JESSE_BATCH", pc.get("batch", "tanmay_v1"))
+    floor = float(os.environ.get("POWER_PEAK_FLOOR_H", pc.get("peak_floor_h", 6.0)))
     if not pc.get("enabled", False):
         print("  [power-coupling] disabled (legacy HAZUS power seeding)")
         return None
-    lib = load_power_library(pc.get("jesse_dir", "data/external/jesse_power"))
+    if library == "three_snapshot":
+        jesse_dir = os.environ.get("JESSE_DIR") or pc.get("three_snapshot_dir", "data/external/jesse_power_3snap")
+    else:
+        jesse_dir = pc.get("jesse_dir", "data/external/jesse_power")
+    lib = load_power_library(jesse_dir, library=library, batch=batch)
     join = build_power_join(str(NODES_IN), lib)
     tied = pc.get("tied_rule", "matched")
-    print(f"  [power-coupling] ENABLED: {len(join)} power nodes covered by "
-          f"Jesse's library, scenarios={sorted(lib.scenarios)}, "
-          f"tied_rule={tied}")
-    return {"lib": lib, "join": join, "tied_rule": tied}
+    if library == "three_snapshot":
+        print(f"  [power-coupling] ENABLED: three-snapshot library {jesse_dir} batch={batch}, "
+              f"{len(lib.scenarios)} storms, {len(join)} power nodes covered, "
+              f"state at the peak lands {floor:g} h after it in static runs")
+    else:
+        print(f"  [power-coupling] ENABLED: {len(join)} power nodes covered by "
+              f"Jesse's library, scenarios={sorted(lib.scenarios)}, "
+              f"tied_rule={tied}")
+    return {"lib": lib, "join": join, "tied_rule": tied, "library": library, "batch": batch,
+            "peak_floor_h": floor, "three_snapshot": library == "three_snapshot"}
 
 
 # -----------------------------------------------------------------------------
@@ -212,9 +226,20 @@ def run_scenario(scenario_name, nodes_gdf, buffer_config, power_coupling=None):
     dyn_active = dyn is not None and dyn.has_scenario(scenario_name)
     if dyn is not None and not dyn_active:
         print(f"  [dynamic-forcing] no timing table for {scenario_name}; static forcing for this scenario")
-    if dyn_active and power_coupling is not None and not dyn.allow_power_coupling:
-        raise NotImplementedError("dynamic forcing with the power-coupling arm is not derived yet "
-                                  "(Jesse's t=6 floor is peak-anchored); run the legacy arm")
+    if dyn_active and power_coupling is not None:
+        # Week 36: a timed run needs timed power states. The three-snapshot library has them (-12 h, -6 h, peak);
+        # the peak-only library does not, and its t=6 floor is peak-anchored.
+        if not power_coupling.get("three_snapshot"):
+            raise NotImplementedError("dynamic forcing with the peak-only power library is not derived "
+                                      "(its t=6 floor is peak-anchored); use the three-snapshot library or the legacy arm")
+        if not dyn.allow_power_coupling:
+            raise NotImplementedError("dynamic forcing with the power-coupling arm is switched off "
+                                      "(allow_power_coupling in the dynamic-forcing config, or DYNAMIC_ALLOW_POWER_COUPLING=1)")
+        if dyn.mode == "static_onset":
+            raise NotImplementedError("static_onset with the power-coupling arm is not defined")
+        if power_coupling["lib"].resolve(scenario_name) is None:
+            raise ValueError(f"{scenario_name} is not in the three-snapshot power library; "
+                             "refusing to run a timed coupled arm that would fall back to legacy power seeding")
     if dyn_active:
         dyn_grid = dyn.grid(scenario_name)
         dyn_tpeak = dyn.t_peak[scenario_name]
@@ -254,18 +279,23 @@ def run_scenario(scenario_name, nodes_gdf, buffer_config, power_coupling=None):
         # contains the flood). Dead set lands at the t=6 floor, cause
         # 'intra_power'; uncovered (NJ / out-of-footprint) nodes keep legacy.
         scheduled = None
+        power_hours = None
         if power_coupling is not None and \
                 power_coupling["lib"].resolve(scenario_name) is not None:
             st = sample_power_state(power_coupling["lib"], power_coupling["join"],
                                     scenario_name, run_id,
                                     tied_rule=power_coupling["tied_rule"])
             initial_failures -= st.covered_nodes          # replace, not union
-            scheduled = {nid: (6.0, "intra_power") for nid in st.dead_nodes}
+            floor_h = float(power_coupling.get("peak_floor_h", 6.0))
+            scheduled = {nid: (floor_h, "intra_power") for nid in st.dead_nodes}
+            power_hours = st.dead_hours                   # None for the peak-only library
             if run_id == 0:
                 print(f"  [power-coupling] {scenario_name}: "
                       f"{len(st.covered_nodes)} covered nodes skip HAZUS "
                       f"seeding; Jesse run {st.jesse_run_idx} kills "
-                      f"{len(st.dead_nodes)} at the t=6 floor")
+                      f"{len(st.dead_nodes)} at the t={floor_h:g} floor")
+        elif power_coupling is not None and run_id == 0:
+            print(f"  [power-coupling] {scenario_name} is not in the library: legacy power seeding for this scenario")
         """ cascade = simulate_cascade(G_stoch, initial_failures, time_steps=TIME_STEPS)
 
         # Per-node first-failure timestep (compact form for GNN labels):
@@ -281,6 +311,18 @@ def run_scenario(scenario_name, nodes_gdf, buffer_config, power_coupling=None):
             # seeds stay exactly as sampled; only WHEN they land changes
             seeds = {nid for nid in initial_failures if nid in G_stoch}
             seed_hours = dyn.seed_hours(scenario_name, seeds)
+            if scheduled is not None:
+                # Week 36: the power schedule above is in hours after the peak; the engine here runs on the onset
+                # clock. static_peak keeps the floor (a pure translation of the static coupled run); the timed
+                # modes stamp each node at the snapshot where Jesse's run first has it out (-12 h, -6 h or the peak).
+                if dyn.mode == "static_peak":
+                    scheduled = {nid: (dyn_tpeak + h, c) for nid, (h, c) in scheduled.items()}
+                else:
+                    scheduled = {nid: (max(dyn_tpeak + power_hours[nid], 0.0), "intra_power") for nid in scheduled}
+                if run_id == 0:
+                    _hrs = sorted({round(h - dyn_tpeak, 3) for h, _ in scheduled.values()})
+                    print(f"  [power-coupling] {scenario_name}: mode={dyn.mode}, power failures of run 0 stamped at "
+                          f"peak-relative hours {_hrs}")
             if dyn.mode == "static_peak":
                 # pure time translation of the frozen run: seeds are initial failures at t_origin=t_peak
                 cascade, fail_time, cause = simulate_cascade_joint(

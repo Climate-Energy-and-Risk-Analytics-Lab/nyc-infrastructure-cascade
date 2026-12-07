@@ -1,0 +1,22 @@
+{
+ "batch": "tanmay_v1",
+ "storms": 71,
+ "runs_per_storm": 1000,
+ "snapshots_h": [
+  -12,
+  -6,
+  0
+ ],
+ "rows": 71000,
+ "node_failures_at_peak": 265999,
+ "source_zip": "handoff_tanmay_v1.zip",
+ "source_zip_sha256": "2c9daa541931e1097b505b6a41d9f79cdbd80f09789361f57fd9b47acf066a5e",
+ "files": {
+  "tanmay_v1_runs.csv.gz": "b06f5070e50c6337b89d4b2a19b3d27b7e22235eb1e6b994fb60e0bbb0951a3c",
+  "tanmay_v1_osi_marginals.csv": "22fac85f415883b711c620fed9d7d6daac4a419095ff63de3a511a2ad37016b3",
+  "JESSE_README_tanmay_v1.md": "5bf269a48890ac832195a937679c24c61b5d6069bc5ec5b405bcb23f72251316",
+  "batch_summary_tanmay_v1.csv": "6cb227135ba475412ab06a30d8c753339b3fedb1cce46fa6608b0a2b862cac1f",
+  "osi_node_ward_assignment_v2.csv": "f30b6dd62f42017b912ab7457cf7f7476556810a8d79560b2a52ad95d7569bb4",
+  "storm_map_v1.csv": "b21c37ea05375b05c06886db4389550b69491dd418d724cc438617e429f1bf09"
+ }
+}

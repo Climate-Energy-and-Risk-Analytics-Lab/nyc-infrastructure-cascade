@@ -56,9 +56,26 @@ Public API (for cascade_joint wiring):
     st.dead_nodes    : subset dead at the t=6 floor (cause tag: 'intra_power')
     Scenarios not in lib.scenarios -> sample_power_state returns empty coverage
     (caller falls back to legacy for the whole power layer).
+
+Three-snapshot library (Week 36, Jesse's batch of 23 Nov 2026, `handoff_tanmay_v1`):
+  * 71 storms x 1,000 runs, each run evaluated at 12 h before the peak, 6 h before
+    the peak and at the peak. A node that has failed stays failed, so each run is
+    stored as the hour at which each OSI node is first out (-12, -6 or 0).
+  * Read from the compact files written by scripts/week36_build_jesse3_library_v1.py
+    (data/external/jesse_power_3snap). `batch` selects his fixed-import run
+    (`tanmay_v1`) or the run with the New Jersey network (`tanmay_v1_njnet`).
+  * Same semantics as above (replace, index pairing, inter-layer edges into power
+    stay live). The state at the peak is what the static runner uses, at the same
+    t=6 floor as before; a timed run stamps each node at its own snapshot hour.
+  * sample_power_state returns the same PowerState, with `dead_hours`
+    {node_id: hour relative to the peak} filled in; it is None for the older
+    peak-only library.
+  * Storm names come from his own map (storm_map_v1.csv); a storm that is not in
+    it resolves to None, and the caller decides whether that is allowed.
 """
 
 import csv
+import gzip
 import json
 import math
 import os
@@ -74,7 +91,9 @@ SCENARIO_MAP = {
 }
 SPATIAL_THRESH_M = 500.0
 
-PowerState = namedtuple("PowerState", ["covered_nodes", "dead_nodes", "jesse_run_idx"])
+PowerState = namedtuple("PowerState", ["covered_nodes", "dead_nodes", "jesse_run_idx", "dead_hours"],
+                        defaults=(None,))
+THREE_SNAPSHOT_HOURS = (-12.0, -6.0, 0.0)     # hours relative to the storm peak
 
 
 def _slug(s):
@@ -189,7 +208,60 @@ class PowerLibrary:
         return None
 
 
-def load_power_library(jesse_dir="data/external/jesse_power"):
+class PowerLibrary3Snap:
+    """Jesse's three-snapshot batch (71 storms), from the compact files of
+    scripts/week36_build_jesse3_library_v1.py. Same interface as PowerLibrary
+    where the runner needs it: .crosswalk, .osi, .scenarios, .resolve()."""
+
+    three_snapshot = True
+
+    def __init__(self, lib_dir="data/external/jesse_power_3snap", batch="tanmay_v1"):
+        self.lib_dir, self.batch = lib_dir, batch
+        with open(os.path.join(lib_dir, "osi_node_ward_assignment_v2.csv"), newline="", encoding="utf-8-sig") as fh:
+            self.crosswalk = list(csv.DictReader(fh))
+        self.osi = {r["osi_node_id"]: r for r in self.crosswalk}
+        with open(os.path.join(lib_dir, "storm_map_v1.csv"), newline="", encoding="utf-8-sig") as fh:
+            self.scenarios = {r["storm_tanmay"]: r["storm"] for r in csv.DictReader(fh)}   # our name -> his
+        self._runs_path = os.path.join(lib_dir, f"{batch}_runs.csv.gz")
+        if not os.path.exists(self._runs_path):
+            raise FileNotFoundError(f"{self._runs_path} not found; build it with scripts/week36_build_jesse3_library_v1.py")
+        self._runs = None          # his storm name -> list of {osi_node_id: first hour out}, one per run
+
+    def _load(self):
+        runs = {}
+        with gzip.open(self._runs_path, "rt", newline="", encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                first = {}
+                for hour, col in zip(THREE_SNAPSHOT_HOURS, ("first_out_m12", "first_out_m6", "first_out_peak")):
+                    for o in (r[col] or "").split(";"):
+                        if o:
+                            first[o] = hour
+                lst = runs.setdefault(r["storm"], [])
+                if int(r["run_id"]) != len(lst):
+                    raise ValueError(f"{self._runs_path}: {r['storm']} runs are not in order at run {r['run_id']}")
+                lst.append(first)
+        missing = sorted(set(self.scenarios.values()) - set(runs))
+        if missing:
+            raise ValueError(f"{self._runs_path} lacks storms named in storm_map_v1.csv: {missing[:5]}")
+        self._runs = runs
+
+    def runs(self, jesse_scen):
+        if self._runs is None:
+            self._load()
+        return self._runs[jesse_scen]
+
+    def resolve(self, scenario):
+        """Our scenario name -> his storm name, or None when he did not run it."""
+        return self.scenarios.get(scenario)
+
+
+def load_power_library(jesse_dir="data/external/jesse_power", library="peak_only", batch="tanmay_v1"):
+    """library = 'peak_only' (the Week 19-20 handoff: 23 scenarios, state at the peak) or
+    'three_snapshot' (the 23 Nov 2026 batch: 71 storms, state at -12 h, -6 h and the peak)."""
+    if library == "three_snapshot":
+        return PowerLibrary3Snap(jesse_dir, batch)
+    if library != "peak_only":
+        raise ValueError(f"power_coupling.library must be peak_only or three_snapshot, got {library}")
     return PowerLibrary(jesse_dir)
 
 
@@ -253,6 +325,9 @@ def sample_power_state(lib, join, scenario, run_idx, tied_rule="matched"):
     runs = lib.runs(jesse_scen)
     j = run_idx % len(runs)                 # index pairing
     run = runs[j]
+    if getattr(lib, "three_snapshot", False):
+        hours = {nid: run[osi_id] for nid, osi_id in join.items() if osi_id in run}
+        return PowerState(covered_nodes=set(join), dead_nodes=set(hours), jesse_run_idx=j, dead_hours=hours)
     covered, dead = set(), set()
     for nid, osi_id in join.items():
         covered.add(nid)

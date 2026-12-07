@@ -1,0 +1,22 @@
+{
+ "batch": "tanmay_v1_njnet",
+ "storms": 71,
+ "runs_per_storm": 1000,
+ "snapshots_h": [
+  -12,
+  -6,
+  0
+ ],
+ "rows": 71000,
+ "node_failures_at_peak": 265767,
+ "source_zip": "handoff_tanmay_v1_njnet.zip",
+ "source_zip_sha256": "e108d81514f7df29b74634561e16890347f02f7ff198f95aa8a33d74a3d8a213",
+ "files": {
+  "tanmay_v1_njnet_runs.csv.gz": "78ff16e7929e045a71b8daf339f89686f4d4ba7f575627905f745ff2a7942962",
+  "tanmay_v1_njnet_osi_marginals.csv": "4ba0d1b9cfe5b5fb306802c22683ec6527a4b0f588bdf98fed0a5296d28e3ac8",
+  "JESSE_README_tanmay_v1_njnet.md": "382d91ea056e1c5953a8c911edbbd3892066b6f70cc1e1250410af38ffd50785",
+  "batch_summary_tanmay_v1_njnet.csv": "cf02ac9f667b32b8fd8edeb312b46971e4d6bdadd270b9d22bfc7a7b42581d70",
+  "osi_node_ward_assignment_v2.csv": "f30b6dd62f42017b912ab7457cf7f7476556810a8d79560b2a52ad95d7569bb4",
+  "storm_map_v1.csv": "b21c37ea05375b05c06886db4389550b69491dd418d724cc438617e429f1bf09"
+ }
+}

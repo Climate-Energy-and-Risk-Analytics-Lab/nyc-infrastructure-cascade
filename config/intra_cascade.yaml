@@ -45,6 +45,17 @@ power_coupling:
   enabled: false
   jesse_dir: data/external/jesse_power
   tied_rule: matched
+  # Week 36 - Jesse's three-snapshot batch of 23 Nov 2026 (71 storms; state at -12 h, -6 h and the peak).
+  # library: peak_only keeps everything above as it was. three_snapshot reads the compact files under
+  # three_snapshot_dir (built by scripts/week36_build_jesse3_library_v1.py); batch picks his fixed-import run
+  # (tanmay_v1) or the run with the New Jersey network (tanmay_v1_njnet). Static runs use the state at the
+  # peak, landed peak_floor_h after it (6 = the Week 19 floor); timed runs stamp each node at its snapshot hour
+  # and also need allow_power_coupling in the dynamic-forcing config. Env overrides for sbatch use:
+  # POWER_LIBRARY, JESSE_BATCH, POWER_PEAK_FLOOR_H, DYNAMIC_ALLOW_POWER_COUPLING.
+  library: peak_only
+  three_snapshot_dir: data/external/jesse_power_3snap
+  batch: tanmay_v1
+  peak_floor_h: 6.0
 
 networks:
   subway:

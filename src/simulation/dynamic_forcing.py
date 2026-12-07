@@ -106,7 +106,8 @@ def load_dynamic_forcing(path: Path = CONFIG_PATH) -> DynamicForcing | None:
         pre_peak_step_h=float(os.environ.get("DYNAMIC_PRE_PEAK_STEP_H", g.get("pre_peak_step_h", 6))),   # grid-refinement test
         post_peak_offsets_h=offsets,
         intra_clock=os.environ.get("DYNAMIC_INTRA_CLOCK", cfg.get("intra_clock", "peak")),   # peak | onset
-        allow_power_coupling=bool(cfg.get("allow_power_coupling", False)),
+        allow_power_coupling=(os.environ["DYNAMIC_ALLOW_POWER_COUPLING"] == "1") if os.environ.get("DYNAMIC_ALLOW_POWER_COUPLING") in ("0", "1")
+                             else bool(cfg.get("allow_power_coupling", False)),   # Week 36: per-job switch, file stays false
         tpeak_shift_h=float(os.environ.get("DYNAMIC_TPEAK_SHIFT_H", "0")),
         intra_origin_shift_h=float(os.environ.get("DYNAMIC_INTRA_ORIGIN_SHIFT_H", "0")),
     )
