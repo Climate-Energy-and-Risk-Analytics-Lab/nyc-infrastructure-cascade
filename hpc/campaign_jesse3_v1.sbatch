@@ -18,8 +18,12 @@
 #   arrival  flood seeds at hydrograph arrival, looks to peak + 360 h; each power node at its snapshot hour
 #                                                                   -> $SCRATCH/results/jesse3_v1/arrival_h360
 # Same engine, generators (fragility 42, buffer 43), graph, clock and offsets as legacy_v1_n1000, dynamic_v1/arrival_h360
-# and gissr48_v1, so run i here pairs with run i of those folders. The 23 old storms read the frozen campaign's own depths
-# (its temp_nodes geojson), the 48 new storms the tracked depth table, exactly as the legacy labels did.
+# and gissr48_v1, so run i here pairs with run i of those folders. Depths, exactly as the legacy labels read them:
+#   lines 1-20  (20 old synthetic storms)  the frozen campaign's own depth file, legacy_v1_n1000/temp_nodes_nyc_<storm>.geojson
+#   lines 21-23 (GeoClaw 2026/2050/2080)   the tracked depth table; the frozen campaign kept no depth file for these three
+#                                          (multi_scenario_runner.py deletes it when it finishes), and dynamic_v1 read the
+#                                          table for them too. Table and frozen node file agree to 5e-16 m at every site.
+#   lines 24-71 (48 new storms)            the tracked depth table
 #
 # Task i in 0..141 -> mode = i / 71 (0 static, 1 arrival), storm = line (i % 71) + 1 of hpc/scenarios_jesse3_71.txt
 #                     (lines 1-23 = hpc/scenarios23.txt, lines 24-71 = hpc/scenarios_gissr48.txt).
@@ -75,10 +79,13 @@ elif (( I >= 0 && I < 2 * N_ST )); then
   [[ -n "$SC" ]] || { echo "GATE FAIL: empty scenario for task $I"; exit 2; }
   OUT="$ROOT_OUT/static"; [[ "$MODE" == "arrival" ]] && OUT="$ROOT_OUT/arrival_h360"
   DEPTH_ARGS=()
-  if (( LINE <= 23 )); then          # old storm: the frozen campaign's own depths, so the records pair with legacy_v1_n1000
+  if (( LINE <= 20 )); then          # old synthetic storm: the frozen campaign's own depths, so the records pair with legacy_v1_n1000
+    [[ "$SC" == syn_ts_* ]] || { echo "GATE FAIL: line $LINE is $SC, expected one of the 20 old synthetic storms"; exit 2; }
     GJ="$SCRATCH/results/legacy_v1_n1000/temp_nodes_nyc_${SC}.geojson"
     [[ -f "$GJ" ]] || { echo "GATE FAIL: missing $GJ"; exit 2; }
     DEPTH_ARGS=(--depth-geojson "$GJ")
+  elif (( LINE <= 23 )); then        # GeoClaw trio: no frozen depth file exists for them; the tracked table (see the header)
+    [[ "$SC" == geoclaw_20* ]] || { echo "GATE FAIL: line $LINE is $SC, expected a GeoClaw storm"; exit 2; }
   fi
   echo "task=$I mode=$MODE scenario=$SC power=jesse3 batch=tanmay_v1 n_mc=$N_MC out=$OUT $STAMP"
   python scripts/week36_jesse3_label_run_v1.py --scenario "$SC" --mode "$MODE" --power jesse3 --batch tanmay_v1 --floor 6 \
