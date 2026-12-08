@@ -34,6 +34,7 @@ def jload(path, need=True):
 
 camp = {m: jload(os.path.join(CD, f"week36_jesse3_campaign_{m}_v1.json")) for m in CELLS}
 targ = {m: jload(os.path.join(CD, f"week36_jesse3_targets_{m}_v1.json")) for m in CELLS}
+runs = {m: jload(os.path.join(CD, f"week36_jesse3_campaign_{m}_runs_v1.json")) for m in CELLS}
 meta = jload(os.path.join(CD, "week36_jesse3_label_run_meta_v1.json"))
 pilot = jload(os.path.join(a.dir, "week36_jesse3_pilot_v1.json"))
 num = {}
@@ -247,8 +248,91 @@ if len(hs) == 4:
     verdict("S6", min(pw) > 2 and drift <= 0.02, "power median in the four retrained runs: " + ", ".join("%.2f" % x for x in pw) +
             f" m (predicted above 2 m); largest move of another median {drift:.3f} m (predicted at most 0.02)")
 
-# ---------------------------------------------------------------- 4. predictions
-w("## 4. The predictions, scored")
+# ---------------------------------------------------------------- 4. how the runs are distributed
+def split(l, j):
+    """Largest gap in the pooled, sorted run totals between the 2.5th and 97.5th percentile: (gap, midpoint)."""
+    x = np.sort(np.concatenate([l, j])); n = len(x); lo, hi = int(0.025 * n), int(0.975 * n)
+    g = np.diff(x[lo:hi]); k = int(np.argmax(g)); return float(g[k]), float((x[lo + k] + x[lo + k + 1]) / 2)
+
+
+CLASSES = ("one group of runs", "two groups, share unchanged", "new high group", "high share falls", "high share rises")
+DIST = {}
+if all(camp.values()) and all(runs.values()):
+    w("## 4. How the 1,000 runs of a storm are distributed (sites failed by 96 h)")
+    w("")
+    w("The means above hide where the change is. For each storm the two versions' runs are pooled and split at the largest gap between "
+      "the 2.5th and 97.5th percentile. A gap under 150 sites counts as one group of runs. Otherwise the storm has a low and a high group, "
+      "and the table gives the share of runs in the high group under each version (\"unchanged\" = within 0.5 points; "
+      "\"new\" = under 2 % before and at least 5 % now).")
+    w("")
+    for m in CELLS:
+        R = camp[m]["results"]; rr = runs[m]["storms"]; cls = {k: [] for k in CLASSES}
+        for s_ in sorted(rr, key=lambda s: R[s]["expected_seeds"]):
+            l = np.array(rr[s_]["totals_96"]["legacy"]); j = np.array(rr[s_]["totals_96"]["jesse3"]); gap, thr = split(l, j)
+            hl, hj = float((l > thr).mean()), float((j > thr).mean())
+            k = (CLASSES[0] if gap < 150 else CLASSES[1] if abs(hj - hl) < 0.005 else CLASSES[2] if hl < 0.02 and hj >= 0.05 else CLASSES[3] if hj < hl else CLASSES[4])
+            step = float(np.mean(j[j > thr]) - np.mean(j[j <= thr])) if (j > thr).any() and (j <= thr).any() else float("nan")
+            cls[k].append({"storm": s_, "gap": gap, "split": thr, "high_legacy": hl, "high_jesse3": hj, "his_state": R[s_]["jesse_state"], "seeds": R[s_]["expected_seeds"], "step": step,
+                           "above_previous_worst": float((j > l.max()).mean())})
+        DIST[m] = cls
+        w(f"### {m.capitalize()} labels")
+        w("")
+        w("| | storms | expected flood seeds | his power nodes out per run | high group, previous version | high group, Jesse's layer | high group sits above the low one by |"); w("|---|---|---|---|---|---|---|")
+        for k in CLASSES:
+            v = cls[k]
+            if not v:
+                continue
+            rng = lambda key, f="{:.0f}": f.format(min(x[key] for x in v)) + " to " + f.format(max(x[key] for x in v))
+            if k == CLASSES[0]:
+                w(f"| {k} | {len(v)} | {rng('seeds')} | {rng('his_state', '{:.2f}')} | | | |")
+            else:
+                pr = lambda key: f"{100 * min(x[key] for x in v):.1f} to {100 * max(x[key] for x in v):.1f} %"
+                w(f"| {k} | {len(v)} | {rng('seeds')} | {rng('his_state', '{:.2f}')} | {pr('high_legacy')} | {pr('high_jesse3')} | {rng('step')} sites |")
+        w("")
+        big = sorted(cls[CLASSES[3]] + cls[CLASSES[4]], key=lambda x: -abs(x["high_jesse3"] - x["high_legacy"]))[:5]
+        if big:
+            w("Largest moves of the high group's share: " + "; ".join(f"`{x['storm']}` {100 * x['high_legacy']:.1f} -> {100 * x['high_jesse3']:.1f} %" for x in big) + ".")
+        new_ = cls[CLASSES[2]]
+        if new_:
+            w(f"New high group: from {100 * min(x['high_jesse3'] for x in new_):.1f} % of runs in the smallest of these storms to {100 * max(x['high_jesse3'] for x in new_):.1f} % in the largest.")
+        tail = [x for x in cls[CLASSES[0]] if x["his_state"] > 1]
+        if tail:
+            w(f"One group does not always mean no change: {len(tail)} of the one-group storms have more than one of his power nodes out per run. They show no gap of 150 sites, "
+              f"but {100 * min(x['above_previous_worst'] for x in tail):.1f} to {100 * max(x['above_previous_worst'] for x in tail):.1f} % of their runs under Jesse's layer end above the worst of the 1,000 previous-version runs.")
+        order = sorted(R, key=lambda s: R[s]["expected_seeds"]); n3 = len(order); th = {"small": order[: n3 // 3], "middle": order[n3 // 3: 2 * n3 // 3], "large": order[2 * n3 // 3:]}
+        w("")
+        w("| third | median run | 95th percentile | 99th percentile | runs milder | runs the same | runs worse | worse by 500 sites or more | runs above the previous version's worst run |"); w("|---|---|---|---|---|---|---|---|---|")
+        for name, g in th.items():
+            q = lambda arm, pp: float(np.mean([np.percentile(rr[s]["totals_96"][arm], pp) for s in g]))
+            d = np.concatenate([np.array(rr[s]["totals_96"]["jesse3"]) - np.array(rr[s]["totals_96"]["legacy"]) for s in g])
+            DIST[(m, name)] = {"median": (q("legacy", 50), q("jesse3", 50)), "p95": (q("legacy", 95), q("jesse3", 95)), "p99": (q("legacy", 99), q("jesse3", 99)),
+                               "milder": float((d < 0).mean()), "same": float((d == 0).mean()), "worse": float((d > 0).mean()), "worse500": float((d >= 500).mean()),
+                               "above_previous_worst": float(np.mean([(np.array(rr[s]["totals_96"]["jesse3"]) > max(rr[s]["totals_96"]["legacy"])).mean() for s in g]))}
+            x = DIST[(m, name)]
+            w(f"| {name} | {x['median'][0]:,.0f} -> {x['median'][1]:,.0f} | {x['p95'][0]:,.0f} -> {x['p95'][1]:,.0f} | {x['p99'][0]:,.0f} -> {x['p99'][1]:,.0f} | "
+              f"{100 * x['milder']:.1f} % | {100 * x['same']:.1f} % | {100 * x['worse']:.1f} % | {100 * x['worse500']:.1f} % | {100 * x['above_previous_worst']:.1f} % |")
+        w("")
+        w("(Percentiles are taken per storm over its runs and then averaged over the storms of the third; previous version -> Jesse's layer.)")
+        w("")
+
+# ---------------------------------------------------------------- 5. notes on the record
+w("## 5. Notes on the record")
+w("")
+w("- **Two commits, one code.** The label campaign was submitted at `8c84a54`. The branch on Torch was fast-forwarded to `dcafc0e` when 79 of its 142 tasks were done, 16 were running and 47 had not started. "
+  "`dcafc0e` changes no file a label run reads (src, config, data, its scripts and job file); the submit script checked that on Torch before queuing the second chain.")
+w("- **Depths.** The 20 old synthetic storms read the frozen campaign's own depth file, the GeoClaw trio and the 48 new storms the tracked depth tables, as the previous labels did. "
+  "The first job file asked for a frozen depth file for the trio as well; none exists, and it was corrected before any job ran.")
+w("- **Static labels and the 6 h horizon.** In static labels his peak state is placed 6 h after the peak by construction, so \"failed by 6 h\" counts his power failures but nothing they cause. "
+  "Arrival labels stamp his state at peak - 12 h, - 6 h or the peak, and are the fairer reading of the early horizon.")
+w("- **A field name in the arrival JSON.** `nodes.<name>.legacy_flood_seed` is the share of runs with a failure hour at or before 0. In static records that is a flood seed; "
+  "in arrival records it means down at or before the peak, by any cause. The pairing check and the surrogate's seed shares use the records' own seed lists, not this field.")
+w("- **Prediction S7 was badly posed.** It asked for a rank correlation above 0.9 at 96 h; the poster surrogate's own value on its own labels is 0.857 (static). The threshold was written without looking that up.")
+w("- **Not traced.** Which sites make up the high group that Jesse's layer adds in large storms, and why `geoclaw_2050` with arrival timing tips half as often. "
+  "Both are stated here as counts, not as mechanisms.")
+w("")
+
+# ---------------------------------------------------------------- 6. predictions
+w("## 6. The predictions, scored")
 w("")
 w("| | held | what happened |"); w("|---|---|---|")
 for k in ("C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "S1", "S2", "S3", "S4", "S5", "S6", "S7"):
@@ -260,9 +344,51 @@ w("")
 held = sum(1 for v in verdicts.values() if v[0])
 w(f"{held} of {len(verdicts)} scored predictions held.")
 w("")
+
+# ---------------------------------------------------------------- the summary, placed after the introduction
+if not missing:
+    cs_, ca_ = camp["static"]["summary"], camp["arrival"]["summary"]
+    T = []
+    T.append("## In short")
+    T.append("")
+    T.append(f"1. **The comparison is clean.** {cs_['runs_paired']:,} of {cs_['runs_total']:,} static runs and {ca_['runs_paired']:,} of {ca_['runs_total']:,} arrival runs have the same flood seeds "
+             "outside the 121 joined power nodes in both versions, so every difference below comes from the power layer.")
+    T.append(f"2. **On average: fewer failures early, about the same late.** With arrival timing, failed sites are {pct(ca_['all']['0']['rel'])} at the peak, {pct(ca_['all']['6']['rel'])} by 6 h, "
+             f"{pct(ca_['all']['96']['rel'])} by 96 h (+- {100 * ca_['all_paired']['96']['rel_ci']:.1f} points) and {pct(ca_['all']['360']['rel'])} by 360 h. "
+             f"Static labels give {pct(cs_['all']['6']['rel'])} by 6 h (part of that is where the static translation puts his state, see the notes) and {pct(cs_['all']['96']['rel'])} by 96 h (+- {100 * cs_['all_paired']['96']['rel_ci']:.1f}).")
+    if DIST:
+        d_l = DIST[("static", "large")]; n_same = len(DIST["static"]["two groups, share unchanged"]); n_new = len(DIST["static"]["new high group"])
+        T.append(f"3. **The distribution changes more than the mean.** In the largest third of storms (static) the median run goes from {d_l['median'][0]:,.0f} to {d_l['median'][1]:,.0f} failed sites, "
+                 f"the 95th percentile from {d_l['p95'][0]:,.0f} to {d_l['p95'][1]:,.0f}; {100 * d_l['milder']:.0f} % of runs are milder than their paired run, "
+                 f"and {100 * d_l['above_previous_worst']:.0f} % end above the worst of the 1,000 previous-version runs. {n_new} storms gain a high group of runs that did not exist before.")
+        T.append(f"4. **The small-storm tipping is untouched.** In {n_same} storms with two outcome groups the share of runs in the high group is the same in both versions to 0.5 points, in both label modes; "
+                 "his layer has at most 0.08 nodes out per run there.")
+        fall = DIST["arrival"]["high share falls"]
+        if fall:
+            top_ = max(fall, key=lambda x: x["high_legacy"] - x["high_jesse3"])
+            T.append(f"5. **With arrival timing, mid-size storms tip less often.** In {len(fall)} storms the high group's share falls; the largest move is `{top_['storm']}`, "
+                     f"{100 * top_['high_legacy']:.1f} -> {100 * top_['high_jesse3']:.1f} % of runs.")
+    b_ = {k: rel(v["legacy"], v["jesse3"]) for k, v in cs_["by_system_96"].items()}
+    T.append(f"6. **Who gains and who loses (static, 96 h).** Power {pct(b_['power'])}, subway {pct(b_['subway'])}, fuel {pct(b_['fuel'])}, telecom {pct(b_['telecom'])}. "
+             f"Staten Island sites failed: {cs_['staten_island_96']['legacy']:,.0f} -> {cs_['staten_island_96']['jesse3']:,.0f}, summed over storms.")
+    if ("static", "retrained") in S and ("arrival", "retrained") in S:
+        T.append(f"7. **The surrogate must be retrained and then works.** Error at 96 h, static / arrival: poster surrogate on its own labels {S[('static', 'poster')]['mae']:.2f} / {S[('arrival', 'poster')]['mae']:.2f} points; "
+                 f"the same checkpoints against the new labels {S[('static', 'asis')]['mae']:.2f} / {S[('arrival', 'asis')]['mae']:.2f}; retrained with unchanged code {S[('static', 'retrained')]['mae']:.2f} / {S[('arrival', 'retrained')]['mae']:.2f}. "
+                 f"Two halves of the simulator's own runs differ by {S[('static', 'retrained')]['floor']:.2f} / {S[('arrival', 'retrained')]['floor']:.2f}. "
+                 f"The retrained error is higher at the joined power nodes ({S[('static', 'retrained')]['joined']:.2f} / {S[('arrival', 'retrained')]['joined']:.2f}) "
+                 f"than at the other sites ({S[('static', 'retrained')]['other']:.2f} / {S[('arrival', 'retrained')]['other']:.2f}).")
+    miss_ = [k for k, v in verdicts.items() if not v[0]]
+    T.append(f"8. **Predictions.** {held} of {len(verdicts)} held; missed: {', '.join(miss_) if miss_ else 'none'}.")
+    T.append("")
+    T.append("Figure: `week36_jesse3_campaign_v1.png` (`scripts/week36_jesse3_campaign_figure_v1.py`).")
+    T.append("")
+    at = L.index("## 1. What ran")
+    L[at:at] = T
 out = a.out or os.path.join(a.dir, "RESULTS_week36_campaign_v1.md")
 open(out, "w").write("\n".join(L) + "\n")
 json.dump({"verdicts": {k: {"held": bool(v[0]), "text": v[1]} for k, v in verdicts.items()},
-           "surrogate": {f"{m}_{k}": v for (m, k), v in S.items() if k in ("poster", "asis", "retrained")}, "partial": bool(missing)},
+           "surrogate": {f"{m}_{k}": v for (m, k), v in S.items() if k in ("poster", "asis", "retrained")},
+           "run_distribution": {m: DIST[m] for m in CELLS if m in DIST}, "run_distribution_thirds": {f"{k[0]}_{k[1]}": v for k, v in DIST.items() if isinstance(k, tuple)},
+           "partial": bool(missing)},
           open(os.path.splitext(out)[0] + "_numbers.json", "w"), indent=1)
 print(f"wrote {out} ({len(L)} lines); {held} of {len(verdicts)} scored predictions held" + (f"; PARTIAL, {len(missing)} inputs missing" if missing else ""))

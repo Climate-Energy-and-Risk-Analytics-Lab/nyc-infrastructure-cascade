@@ -1,0 +1,506 @@
+{
+  "epochs": [
+    {
+      "epoch": 0,
+      "train_loss": 0.5489106237888336,
+      "train_seed_loss": 0.5438828539848327,
+      "val_loss": 0.34829468599387575,
+      "val_seed_loss": 0.40446958797318594,
+      "val_loss_per_storm": {
+        "syn2_t165c31_wl2p137": 0.15062083303928375,
+        "syn2_t326c15_wl2p477": 0.25760623812675476,
+        "syn2_t551w16_wl2p807": 0.31238240003585815,
+        "syn2_t595w12_wl3p142": 0.36129501461982727,
+        "syn2_t194c43_wl3p498": 0.4284655749797821,
+        "syn2_t502w24_wl3p827": 0.45389240980148315,
+        "syn2_t982w10_wl4p153": 0.47380033135414124
+      },
+      "head_params": {
+        "power": {
+          "median": 1.4115269184112549,
+          "beta": 0.2714259922504425,
+          "assumed_median": 0.6000000238418579,
+          "assumed_beta": 0.5
+        },
+        "telecom": {
+          "median": 0.48876622319221497,
+          "beta": 0.35323381423950195,
+          "assumed_median": 0.30000001192092896,
+          "assumed_beta": 0.6000000238418579
+        },
+        "hospital": {
+          "median": 0.9989450573921204,
+          "beta": 0.28454965353012085,
+          "assumed_median": 0.6000000238418579,
+          "assumed_beta": 0.5
+        },
+        "subway": {
+          "median": 0.16979339718818665,
+          "beta": 0.2258763611316681,
+          "assumed_median": 0.10000000149011612,
+          "assumed_beta": 0.4000000059604645
+        },
+        "water": {
+          "median": 0.8039094805717468,
+          "beta": 0.2973428964614868,
+          "assumed_median": 0.5,
+          "assumed_beta": 0.5
+        },
+        "fuel": {
+          "median": 0.7999349236488342,
+          "beta": 0.35792306065559387,
+          "assumed_median": 0.5,
+          "assumed_beta": 0.6000000238418579
+        }
+      },
+      "elapsed_s": 4.180920600891113
+    },
+    {
+      "epoch": 1,
+      "train_loss": 0.2786648678779602,
+      "train_seed_loss": 0.36044918954372407,
+      "val_loss": 0.24915398125137603,
+      "val_seed_loss": 0.3080433841262545,
+      "val_loss_per_storm": {
+        "syn2_t165c31_wl2p137": 0.10989946871995926,
+        "syn2_t326c15_wl2p477": 0.20866835117340088,
+        "syn2_t551w16_wl2p807": 0.23028698563575745,
+        "syn2_t595w12_wl3p142": 0.2552565932273865,
+        "syn2_t194c43_wl3p498": 0.30032578110694885,
+        "syn2_t502w24_wl3p827": 0.3152439594268799,
+        "syn2_t982w10_wl4p153": 0.3243967294692993
+      },
+      "head_params": {
+        "power": {
+          "median": 1.5858067274093628,
+          "beta": 0.2878783643245697,
+          "assumed_median": 0.6000000238418579,
+          "assumed_beta": 0.5
+        },
+        "telecom": {
+          "median": 0.4217262268066406,
+          "beta": 0.3918730318546295,
+          "assumed_median": 0.30000001192092896,
+          "assumed_beta": 0.6000000238418579
+        },
+        "hospital": {
+          "median": 0.8742079734802246,
+          "beta": 0.3097095191478729,
+          "assumed_median": 0.6000000238418579,
+          "assumed_beta": 0.5
+        },
+        "subway": {
+          "median": 0.14828035235404968,
+          "beta": 0.2436777502298355,
+          "assumed_median": 0.10000000149011612,
+          "assumed_beta": 0.4000000059604645
+        },
+        "water": {
+          "median": 0.68960040807724,
+          "beta": 0.3295561373233795,
+          "assumed_median": 0.5,
+          "assumed_beta": 0.5
+        },
+        "fuel": {
+          "median": 0.6851500272750854,
+          "beta": 0.3985300660133362,
+          "assumed_median": 0.5,
+          "assumed_beta": 0.6000000238418579
+        }
+      },
+      "elapsed_s": 6.734044075012207
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.22651935398578643,
+      "train_seed_loss": 0.2952975633740425,
+      "val_loss": 0.20808330284697668,
+      "val_seed_loss": 0.271601785506521,
+      "val_loss_per_storm": {
+        "syn2_t165c31_wl2p137": 0.10154638439416885,
+        "syn2_t326c15_wl2p477": 0.1707502007484436,
+        "syn2_t551w16_wl2p807": 0.18106615543365479,
+        "syn2_t595w12_wl3p142": 0.21111181378364563,
+        "syn2_t194c43_wl3p498": 0.25252845883369446,
+        "syn2_t502w24_wl3p827": 0.2658231854438782,
+        "syn2_t982w10_wl4p153": 0.2737569212913513
+      },
+      "head_params": {
+        "power": {
+          "median": 1.740821361541748,
+          "beta": 0.29521167278289795,
+          "assumed_median": 0.6000000238418579,
+          "assumed_beta": 0.5
+        },
+        "telecom": {
+          "median": 0.38200974464416504,
+          "beta": 0.4207414388656616,
+          "assumed_median": 0.30000001192092896,
+          "assumed_beta": 0.6000000238418579
+        },
+        "hospital": {
+          "median": 0.7907682657241821,
+          "beta": 0.3293883502483368,
+          "assumed_median": 0.6000000238418579,
+          "assumed_beta": 0.5
+        },
+        "subway": {
+          "median": 0.13416603207588196,
+          "beta": 0.2578669786453247,
+          "assumed_median": 0.10000000149011612,
+          "assumed_beta": 0.4000000059604645
+        },
+        "water": {
+          "median": 0.6237055063247681,
+          "beta": 0.35085776448249817,
+          "assumed_median": 0.5,
+          "assumed_beta": 0.5
+        },
+        "fuel": {
+          "median": 0.6166303753852844,
+          "beta": 0.427523136138916,
+          "assumed_median": 0.5,
+          "assumed_beta": 0.6000000238418579
+        }
+      },
+      "elapsed_s": 9.26393723487854
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.18160484455525874,
+      "train_seed_loss": 0.26794029772281647,
+      "val_loss": 0.16723714023828506,
+      "val_seed_loss": 0.25606770387717653,
+      "val_loss_per_storm": {
+        "syn2_t165c31_wl2p137": 0.08724948018789291,
+        "syn2_t326c15_wl2p477": 0.14658962190151215,
+        "syn2_t551w16_wl2p807": 0.13685822486877441,
+        "syn2_t595w12_wl3p142": 0.162021666765213,
+        "syn2_t194c43_wl3p498": 0.2005142867565155,
+        "syn2_t502w24_wl3p827": 0.2129383385181427,
+        "syn2_t982w10_wl4p153": 0.22448836266994476
+      },
+      "head_params": {
+        "power": {
+          "median": 1.9168275594711304,
+          "beta": 0.29986372590065,
+          "assumed_median": 0.6000000238418579,
+          "assumed_beta": 0.5
+        },
+        "telecom": {
+          "median": 0.3587893843650818,
+          "beta": 0.444130539894104,
+          "assumed_median": 0.30000001192092896,
+          "assumed_beta": 0.6000000238418579
+        },
+        "hospital": {
+          "median": 0.7344976663589478,
+          "beta": 0.34398648142814636,
+          "assumed_median": 0.6000000238418579,
+          "assumed_beta": 0.5
+        },
+        "subway": {
+          "median": 0.12553268671035767,
+          "beta": 0.26671916246414185,
+          "assumed_median": 0.10000000149011612,
+          "assumed_beta": 0.4000000059604645
+        },
+        "water": {
+          "median": 0.5831434726715088,
+          "beta": 0.36806032061576843,
+          "assumed_median": 0.5,
+          "assumed_beta": 0.5
+        },
+        "fuel": {
+          "median": 0.5753219127655029,
+          "beta": 0.4498887360095978,
+          "assumed_median": 0.5,
+          "assumed_beta": 0.6000000238418579
+        }
+      },
+      "elapsed_s": 11.749836444854736
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.15353599026799203,
+      "train_seed_loss": 0.25532783776521684,
+      "val_loss": 0.150155565568379,
+      "val_seed_loss": 0.248056166938373,
+      "val_loss_per_storm": {
+        "syn2_t165c31_wl2p137": 0.067982017993927,
+        "syn2_t326c15_wl2p477": 0.14112956821918488,
+        "syn2_t551w16_wl2p807": 0.12222380936145782,
+        "syn2_t595w12_wl3p142": 0.14092211425304413,
+        "syn2_t194c43_wl3p498": 0.18331441283226013,
+        "syn2_t502w24_wl3p827": 0.19294941425323486,
+        "syn2_t982w10_wl4p153": 0.20256762206554413
+      },
+      "head_params": {
+        "power": {
+          "median": 2.0642623901367188,
+          "beta": 0.2997712194919586,
+          "assumed_median": 0.6000000238418579,
+          "assumed_beta": 0.5
+        },
+        "telecom": {
+          "median": 0.3428916037082672,
+          "beta": 0.46624547243118286,
+          "assumed_median": 0.30000001192092896,
+          "assumed_beta": 0.6000000238418579
+        },
+        "hospital": {
+          "median": 0.6929425001144409,
+          "beta": 0.3583105802536011,
+          "assumed_median": 0.6000000238418579,
+          "assumed_beta": 0.5
+        },
+        "subway": {
+          "median": 0.11901086568832397,
+          "beta": 0.27476876974105835,
+          "assumed_median": 0.10000000149011612,
+          "assumed_beta": 0.4000000059604645
+        },
+        "water": {
+          "median": 0.5577952265739441,
+          "beta": 0.3833984434604645,
+          "assumed_median": 0.5,
+          "assumed_beta": 0.5
+        },
+        "fuel": {
+          "median": 0.5491283535957336,
+          "beta": 0.46976566314697266,
+          "assumed_median": 0.5,
+          "assumed_beta": 0.6000000238418579
+        }
+      },
+      "elapsed_s": 14.178325891494751
+    }
+  ],
+  "best_epoch": 4,
+  "best_val_loss": 0.150155565568379,
+  "epochs_run": 5,
+  "early_stopped": false,
+  "patience": 3,
+  "max_epochs": 5,
+  "test_per_scenario": {
+    "geoclaw_2050": {
+      "loss": 0.1554379165172577,
+      "seed_loss": 0.19877809286117554,
+      "n_runs": 1000
+    },
+    "syn_ts_914_6_1p2955": {
+      "loss": 0.07050709426403046,
+      "seed_loss": 0.326605886220932,
+      "n_runs": 1000
+    },
+    "syn_ts_258_9_3p0022": {
+      "loss": 0.16033817827701569,
+      "seed_loss": 0.2472793161869049,
+      "n_runs": 1000
+    },
+    "syn_ts_605_5_3p7563": {
+      "loss": 0.21745599806308746,
+      "seed_loss": 0.15470711886882782,
+      "n_runs": 1000
+    },
+    "syn_ts_808_27_3p7885": {
+      "loss": 0.18519984185695648,
+      "seed_loss": 0.19435855746269226,
+      "n_runs": 1000
+    },
+    "syn2_t449w6_wl2p103": {
+      "loss": 0.06442882865667343,
+      "seed_loss": 0.3395383656024933,
+      "n_runs": 1000
+    },
+    "syn2_t580w24_wl2p439": {
+      "loss": 0.14102043211460114,
+      "seed_loss": 0.3124020993709564,
+      "n_runs": 1000
+    },
+    "syn2_t934c34_wl2p777": {
+      "loss": 0.12461188435554504,
+      "seed_loss": 0.2589239776134491,
+      "n_runs": 1000
+    },
+    "syn2_t270w17_wl3p116": {
+      "loss": 0.14015866816043854,
+      "seed_loss": 0.24350149929523468,
+      "n_runs": 1000
+    },
+    "syn2_t33w13_wl3p458": {
+      "loss": 0.1832900494337082,
+      "seed_loss": 0.23427923023700714,
+      "n_runs": 1000
+    },
+    "syn2_t857w1_wl3p800": {
+      "loss": 0.1887495219707489,
+      "seed_loss": 0.1909201443195343,
+      "n_runs": 1000
+    },
+    "syn2_t116w1_wl4p130": {
+      "loss": 0.20161257684230804,
+      "seed_loss": 0.16946512460708618,
+      "n_runs": 1000
+    },
+    "syn2_t198w16_wl4p722": {
+      "loss": 0.228634774684906,
+      "seed_loss": 0.13647747039794922,
+      "n_runs": 1000
+    }
+  },
+  "holdout_scenarios": [
+    "geoclaw_2050",
+    "syn_ts_914_6_1p2955",
+    "syn_ts_258_9_3p0022",
+    "syn_ts_605_5_3p7563",
+    "syn_ts_808_27_3p7885",
+    "syn2_t449w6_wl2p103",
+    "syn2_t580w24_wl2p439",
+    "syn2_t934c34_wl2p777",
+    "syn2_t270w17_wl3p116",
+    "syn2_t33w13_wl3p458",
+    "syn2_t857w1_wl3p800",
+    "syn2_t116w1_wl4p130",
+    "syn2_t198w16_wl4p722"
+  ],
+  "val_storms": [
+    "syn2_t165c31_wl2p137",
+    "syn2_t326c15_wl2p477",
+    "syn2_t551w16_wl2p807",
+    "syn2_t595w12_wl3p142",
+    "syn2_t194c43_wl3p498",
+    "syn2_t502w24_wl3p827",
+    "syn2_t982w10_wl4p153"
+  ],
+  "train_storm_names": [
+    "geoclaw_2026",
+    "geoclaw_2080",
+    "syn_ts_173_2_0p8859",
+    "syn_ts_662_3_0p9973",
+    "syn_ts_192_7_1p0240",
+    "syn_ts_156_15_1p066",
+    "syn_ts_708_13_1p1567",
+    "syn_ts_436_11_1p3524",
+    "syn_ts_570_2_1p5351",
+    "syn_ts_463_29_1p6644",
+    "syn_ts_321_19_1p7614",
+    "syn_ts_831_27_1p9452",
+    "syn_ts_192_15_2p5752",
+    "syn_ts_880_9_2p6632",
+    "syn_ts_514_13_2p7829",
+    "syn_ts_914_26_3p4047",
+    "syn_ts_999_12_3p44",
+    "syn2_t817c20_wl1p935",
+    "syn2_t296c32_wl2p002",
+    "syn2_t931w15_wl2p070",
+    "syn2_t504c15_wl2p205",
+    "syn2_t910c36_wl2p272",
+    "syn2_t736c42_wl2p339",
+    "syn2_t25w17_wl2p408",
+    "syn2_t354w10_wl2p544",
+    "syn2_t589w12_wl2p614",
+    "syn2_t748c28_wl2p684",
+    "syn2_t731c2_wl2p755",
+    "syn2_t853c18_wl2p880",
+    "syn2_t760w7_wl2p959",
+    "syn2_t51w23_wl3p011",
+    "syn2_t512w18_wl3p089",
+    "syn2_t78w9_wl3p232",
+    "syn2_t546c20_wl3p299",
+    "syn2_t858w3_wl3p342",
+    "syn2_t870w11_wl3p407",
+    "syn2_t175w10_wl3p557",
+    "syn2_t431w19_wl3p632",
+    "syn2_t397w4_wl3p687",
+    "syn2_t98w4_wl3p759",
+    "syn2_t494w17_wl3p890",
+    "syn2_t445w4_wl3p963",
+    "syn2_t574w1_wl4p027",
+    "syn2_t162w13_wl4p105",
+    "syn2_t13w19_wl4p230",
+    "syn2_t874w0_wl4p297",
+    "syn2_t433w18_wl4p363",
+    "syn2_t459w5_wl4p437",
+    "syn2_t117w7_wl4p508",
+    "syn2_t66w12_wl4p572"
+  ],
+  "head_params_best": {
+    "power": {
+      "median": 2.0642623901367188,
+      "beta": 0.2997712194919586,
+      "assumed_median": 0.6000000238418579,
+      "assumed_beta": 0.5
+    },
+    "telecom": {
+      "median": 0.3428916037082672,
+      "beta": 0.46624547243118286,
+      "assumed_median": 0.30000001192092896,
+      "assumed_beta": 0.6000000238418579
+    },
+    "hospital": {
+      "median": 0.6929425001144409,
+      "beta": 0.3583105802536011,
+      "assumed_median": 0.6000000238418579,
+      "assumed_beta": 0.5
+    },
+    "subway": {
+      "median": 0.11901086568832397,
+      "beta": 0.27476876974105835,
+      "assumed_median": 0.10000000149011612,
+      "assumed_beta": 0.4000000059604645
+    },
+    "water": {
+      "median": 0.5577952265739441,
+      "beta": 0.3833984434604645,
+      "assumed_median": 0.5,
+      "assumed_beta": 0.5
+    },
+    "fuel": {
+      "median": 0.5491283535957336,
+      "beta": 0.46976566314697266,
+      "assumed_median": 0.5,
+      "assumed_beta": 0.6000000238418579
+    }
+  },
+  "arm": "a1a_lognormal_l1",
+  "fragility": "lognormal",
+  "frag_init": "perturb_up",
+  "lambda_seed": 1.0,
+  "lambda_g": 0.0,
+  "frag_regime": "joint",
+  "detach_phi": 1,
+  "label_mode": "static",
+  "train_storms": 50,
+  "timing": 0,
+  "stage1": null,
+  "assumed_params": {
+    "power": [
+      0.6,
+      0.5
+    ],
+    "telecom": [
+      0.3,
+      0.6
+    ],
+    "hospital": [
+      0.6,
+      0.5
+    ],
+    "subway": [
+      0.1,
+      0.4
+    ],
+    "water": [
+      0.5,
+      0.5
+    ],
+    "fuel": [
+      0.5,
+      0.6
+    ]
+  },
+  "target": "marginal",
+  "head": "hazard",
+  "scenario_set": "w29_all"
+}

@@ -1,0 +1,5495 @@
+{
+ "script": "week36_jesse3_targets_v1",
+ "label_mode": "arrival",
+ "labels_dir": "/scratch/tj2587/results/jesse3_v1/arrival_h360",
+ "cache_dir": "/scratch/tj2587/results/gnn_direct_targets_jesse3_v1/arrival",
+ "legacy_cache": "/scratch/tj2587/results/gnn_direct_targets_v1/arrival",
+ "batch": "tanmay_v1",
+ "runs_required": 1000,
+ "storms_requested": 70,
+ "storms_in_split": 70,
+ "storms_passed": 70,
+ "pass": true,
+ "partial": false,
+ "sum_failed_by": {
+  "6": [
+   77462.71001207246,
+   74269.95703149773
+  ],
+  "24": [
+   105181.67903845629,
+   102160.8810441189
+  ],
+  "48": [
+   122217.61704165244,
+   119729.43409515626
+  ],
+  "96": [
+   154405.92405167315,
+   153890.04409941356
+  ]
+ },
+ "rows": [
+  {
+   "storm": "geoclaw_2026",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 7.9259999841451645,
+   "his_state_mean_nodes": 0.8719999999999999,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1078.5669951643795,
+      "jesse3": 948.7769954623654
+     },
+     "24": {
+      "legacy": 1394.3699900741922,
+      "jesse3": 1192.1429933791514
+     },
+     "48": {
+      "legacy": 1712.9809950058116,
+      "jesse3": 1538.5109933406347
+     },
+     "96": {
+      "legacy": 2199.44098990818,
+      "jesse3": 2136.3439888834255
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 29.237000071443617,
+      "jesse3": 24.19200003799051
+     },
+     "telecom": {
+      "legacy": 1362.9689944746206,
+      "jesse3": 1345.1739954630611
+     },
+     "hospital": {
+      "legacy": 40.36800019163638,
+      "jesse3": 39.199000047752634
+     },
+     "subway": {
+      "legacy": 264.9880006404128,
+      "jesse3": 237.51200053095818
+     },
+     "water": {
+      "legacy": 75.91700000874698,
+      "jesse3": 74.75599994510412
+     },
+     "fuel": {
+      "legacy": 425.96199452131987,
+      "jesse3": 415.5109928585589
+     }
+    },
+    "flood_seeds": {
+     "legacy": 206.59600020735525,
+     "jesse3": 198.67000022321008
+    },
+    "site_mean_abs_change_96_points": 1.2765366736106853,
+    "site_mean_abs_change_points_per_horizon": [
+     2.386454826307112,
+     3.55507940670076,
+     3.1006259314149087,
+     1.2765366736106853
+    ],
+    "sites_up_10pts_96": 12,
+    "sites_down_10pts_96": 166,
+    "joined_power_mean_change_96_points": -4.169421515250502,
+    "split_half_legacy_96_points": 0.4264807239761646,
+    "split_half_jesse3_96_points": 0.4075109807127536
+   }
+  },
+  {
+   "storm": "geoclaw_2080",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 16.008000060915947,
+   "his_state_mean_nodes": 4.484000000000001,
+   "t3_min_margin": -4.410743714711174e-09,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1724.8569997265004,
+      "jesse3": 1721.4640005368274
+     },
+     "24": {
+      "legacy": 2692.66600258369,
+      "jesse3": 2711.1810070922365
+     },
+     "48": {
+      "legacy": 3014.4800010458566,
+      "jesse3": 3050.688989614253
+     },
+     "96": {
+      "legacy": 3681.378001864068,
+      "jesse3": 3769.1859913511435
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 56.104999982751906,
+      "jesse3": 55.308999919332564
+     },
+     "telecom": {
+      "legacy": 2195.642001332715,
+      "jesse3": 2259.004001965397
+     },
+     "hospital": {
+      "legacy": 52.48400002717972,
+      "jesse3": 52.12199990451336
+     },
+     "subway": {
+      "legacy": 364.69799867272377,
+      "jesse3": 363.792999362573
+     },
+     "water": {
+      "legacy": 119.3490000963211,
+      "jesse3": 120.01900012791157
+     },
+     "fuel": {
+      "legacy": 893.1000017523766,
+      "jesse3": 918.9389900714159
+     }
+    },
+    "flood_seeds": {
+     "legacy": 415.969000433106,
+     "jesse3": 399.96100037219003
+    },
+    "site_mean_abs_change_96_points": 3.008634411151663,
+    "site_mean_abs_change_points_per_horizon": [
+     2.9011555483122016,
+     2.0987802150684973,
+     2.2752208700284746,
+     3.008634411151663
+    ],
+    "sites_up_10pts_96": 913,
+    "sites_down_10pts_96": 53,
+    "joined_power_mean_change_96_points": -0.7082645458069222,
+    "split_half_legacy_96_points": 0.31237382706463374,
+    "split_half_jesse3_96_points": 0.6388059218045394
+   }
+  },
+  {
+   "storm": "syn_ts_173_2_0p8859",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 0.0,
+   "his_state_mean_nodes": 0.0,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 96.13399976573419,
+      "jesse3": 96.13399976573419
+     },
+     "24": {
+      "legacy": 114.06499936222099,
+      "jesse3": 114.06499936222099
+     },
+     "48": {
+      "legacy": 121.63799932796974,
+      "jesse3": 121.63799932796974
+     },
+     "96": {
+      "legacy": 128.97599926730618,
+      "jesse3": 128.97599926730618
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 2.48499995470047,
+      "jesse3": 2.48499995470047
+     },
+     "telecom": {
+      "legacy": 79.54699984483887,
+      "jesse3": 79.54699984483887
+     },
+     "hospital": {
+      "legacy": 8.375999859999865,
+      "jesse3": 8.375999859999865
+     },
+     "subway": {
+      "legacy": 9.354999840259552,
+      "jesse3": 9.354999840259552
+     },
+     "water": {
+      "legacy": 11.705000166781247,
+      "jesse3": 11.705000166781247
+     },
+     "fuel": {
+      "legacy": 17.50799960072618,
+      "jesse3": 17.50799960072618
+     }
+    },
+    "flood_seeds": {
+     "legacy": 57.977000171202235,
+     "jesse3": 57.977000171202235
+    },
+    "site_mean_abs_change_96_points": 0.0,
+    "site_mean_abs_change_points_per_horizon": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sites_up_10pts_96": 0,
+    "sites_down_10pts_96": 0,
+    "joined_power_mean_change_96_points": 0.0,
+    "split_half_legacy_96_points": 0.06393836312342147,
+    "split_half_jesse3_96_points": 0.06393836312342147
+   }
+  },
+  {
+   "storm": "syn_ts_662_3_0p9973",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 0.0,
+   "his_state_mean_nodes": 0.0,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 93.90200044843368,
+      "jesse3": 93.90200044843368
+     },
+     "24": {
+      "legacy": 109.32700040447526,
+      "jesse3": 109.32700040447526
+     },
+     "48": {
+      "legacy": 116.34500041732099,
+      "jesse3": 116.34500041732099
+     },
+     "96": {
+      "legacy": 123.38600057736039,
+      "jesse3": 123.38600057736039
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 2.4280000030994415,
+      "jesse3": 2.4280000030994415
+     },
+     "telecom": {
+      "legacy": 75.45900035579689,
+      "jesse3": 75.45900035579689
+     },
+     "hospital": {
+      "legacy": 8.1070000117179,
+      "jesse3": 8.1070000117179
+     },
+     "subway": {
+      "legacy": 8.87300007045269,
+      "jesse3": 8.87300007045269
+     },
+     "water": {
+      "legacy": 11.458999905502424,
+      "jesse3": 11.458999905502424
+     },
+     "fuel": {
+      "legacy": 17.060000230791047,
+      "jesse3": 17.060000230791047
+     }
+    },
+    "flood_seeds": {
+     "legacy": 56.65800013078842,
+     "jesse3": 56.65800013078842
+    },
+    "site_mean_abs_change_96_points": 0.0,
+    "site_mean_abs_change_points_per_horizon": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sites_up_10pts_96": 0,
+    "sites_down_10pts_96": 0,
+    "joined_power_mean_change_96_points": 0.0,
+    "split_half_legacy_96_points": 0.04249717591456259,
+    "split_half_jesse3_96_points": 0.04249717591456259
+   }
+  },
+  {
+   "storm": "syn_ts_192_7_1p0240",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 0.003000000026077032,
+   "his_state_mean_nodes": 0.0,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 124.93900052632671,
+      "jesse3": 124.90800052904524
+     },
+     "24": {
+      "legacy": 164.44600040325895,
+      "jesse3": 164.37600040517282
+     },
+     "48": {
+      "legacy": 176.61000067333225,
+      "jesse3": 176.4830006879056
+     },
+     "96": {
+      "legacy": 188.5980016316753,
+      "jesse3": 188.44000165094621
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 3.07200002099853,
+      "jesse3": 3.0590000208467245
+     },
+     "telecom": {
+      "legacy": 121.06700102286413,
+      "jesse3": 121.01400102244224
+     },
+     "hospital": {
+      "legacy": 11.577000107616186,
+      "jesse3": 11.577000107616186
+     },
+     "subway": {
+      "legacy": 16.585000182967633,
+      "jesse3": 16.544000179856084
+     },
+     "water": {
+      "legacy": 14.018999903462827,
+      "jesse3": 14.001999921631068
+     },
+     "fuel": {
+      "legacy": 22.27800039376598,
+      "jesse3": 22.244000398553908
+     }
+    },
+    "flood_seeds": {
+     "legacy": 69.39100015198346,
+     "jesse3": 69.38800015195739
+    },
+    "site_mean_abs_change_96_points": 0.002535708244729149,
+    "site_mean_abs_change_points_per_horizon": [
+     0.0004975123941818232,
+     0.0011234151514384868,
+     0.0020381958823088484,
+     0.002535708244729149
+    ],
+    "sites_up_10pts_96": 0,
+    "sites_down_10pts_96": 0,
+    "joined_power_mean_change_96_points": -0.010743801778351719,
+    "split_half_legacy_96_points": 0.08679185733524955,
+    "split_half_jesse3_96_points": 0.08454502653166152
+   }
+  },
+  {
+   "storm": "syn_ts_156_15_1p066",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 1.5900000086985528,
+   "his_state_mean_nodes": 0.0,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 450.24999996460974,
+      "jesse3": 402.5750003219582
+     },
+     "24": {
+      "legacy": 749.9180081824306,
+      "jesse3": 716.9940086927963
+     },
+     "48": {
+      "legacy": 869.8790079535684,
+      "jesse3": 837.8160083569819
+     },
+     "96": {
+      "legacy": 1486.7250136494404,
+      "jesse3": 1462.7310129246907
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 13.471000057645142,
+      "jesse3": 12.280000128783286
+     },
+     "telecom": {
+      "legacy": 968.8660054214997,
+      "jesse3": 962.5000055806013
+     },
+     "hospital": {
+      "legacy": 26.06600008159876,
+      "jesse3": 25.89700000733137
+     },
+     "subway": {
+      "legacy": 128.36000020755455,
+      "jesse3": 113.49000025261194
+     },
+     "water": {
+      "legacy": 52.96800039708614,
+      "jesse3": 52.68700039386749
+     },
+     "fuel": {
+      "legacy": 296.99400748405606,
+      "jesse3": 295.87700656149536
+     }
+    },
+    "flood_seeds": {
+     "legacy": 162.0180001889821,
+     "jesse3": 160.42800018028356
+    },
+    "site_mean_abs_change_96_points": 0.4797303933634412,
+    "site_mean_abs_change_points_per_horizon": [
+     0.8435724479047804,
+     0.606644185055693,
+     0.5935965216085028,
+     0.4797303933634412
+    ],
+    "sites_up_10pts_96": 10,
+    "sites_down_10pts_96": 94,
+    "joined_power_mean_change_96_points": -0.9842974618693028,
+    "split_half_legacy_96_points": 0.361065535256533,
+    "split_half_jesse3_96_points": 0.3560583127799749
+   }
+  },
+  {
+   "storm": "syn_ts_708_13_1p1567",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 0.10099999979138374,
+   "his_state_mean_nodes": 0.0,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 217.49399981100578,
+      "jesse3": 215.61299997393508
+     },
+     "24": {
+      "legacy": 271.05299963150173,
+      "jesse3": 268.74599922448397
+     },
+     "48": {
+      "legacy": 292.2499991686782,
+      "jesse3": 289.0639987102477
+     },
+     "96": {
+      "legacy": 311.3009978182381,
+      "jesse3": 306.80999910237733
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 4.920999930705875,
+      "jesse3": 4.6119999955408275
+     },
+     "telecom": {
+      "legacy": 181.56599846598692,
+      "jesse3": 179.950998833403
+     },
+     "hospital": {
+      "legacy": 14.649999745190144,
+      "jesse3": 14.649999745190144
+     },
+     "subway": {
+      "legacy": 60.762000465532765,
+      "jesse3": 59.60900101833977
+     },
+     "water": {
+      "legacy": 18.232999801635742,
+      "jesse3": 17.871999830007553
+     },
+     "fuel": {
+      "legacy": 31.168999409186654,
+      "jesse3": 30.11599967989605
+     }
+    },
+    "flood_seeds": {
+     "legacy": 89.17799985094462,
+     "jesse3": 89.07699985115323
+    },
+    "site_mean_abs_change_96_points": 0.07409723944524986,
+    "site_mean_abs_change_points_per_horizon": [
+     0.03220991993329246,
+     0.03904671290307361,
+     0.05315359865837343,
+     0.07409723944524986
+    ],
+    "sites_up_10pts_96": 0,
+    "sites_down_10pts_96": 0,
+    "joined_power_mean_change_96_points": -0.25537184724384104,
+    "split_half_legacy_96_points": 0.11539077358608825,
+    "split_half_jesse3_96_points": 0.1202374870859444
+   }
+  },
+  {
+   "storm": "syn_ts_436_11_1p3524",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 0.6430000213440508,
+   "his_state_mean_nodes": 0.0,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 370.6230001676595,
+      "jesse3": 356.1570005072281
+     },
+     "24": {
+      "legacy": 521.8989951104159,
+      "jesse3": 512.1879975752672
+     },
+     "48": {
+      "legacy": 629.3599960071733,
+      "jesse3": 618.9939971108688
+     },
+     "96": {
+      "legacy": 975.219993714476,
+      "jesse3": 963.8689946546219
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 9.610999958822504,
+      "jesse3": 8.931000080658123
+     },
+     "telecom": {
+      "legacy": 625.1869971031556,
+      "jesse3": 620.9389971083729
+     },
+     "hospital": {
+      "legacy": 21.561000058078207,
+      "jesse3": 21.559000057983212
+     },
+     "subway": {
+      "legacy": 102.56699990807101,
+      "jesse3": 98.31800025724806
+     },
+     "water": {
+      "legacy": 39.21699976990931,
+      "jesse3": 38.83899984229356
+     },
+     "fuel": {
+      "legacy": 177.07699691643938,
+      "jesse3": 175.28299730806611
+     }
+    },
+    "flood_seeds": {
+     "legacy": 126.80699999863282,
+     "jesse3": 126.16399997728877
+    },
+    "site_mean_abs_change_96_points": 0.19606802810361343,
+    "site_mean_abs_change_points_per_horizon": [
+     0.2420799113098455,
+     0.16576788875675974,
+     0.17727489050796405,
+     0.19606802810361343
+    ],
+    "sites_up_10pts_96": 0,
+    "sites_down_10pts_96": 50,
+    "joined_power_mean_change_96_points": -0.5619833703837858,
+    "split_half_legacy_96_points": 0.3806129641882637,
+    "split_half_jesse3_96_points": 0.38648684894122914
+   }
+  },
+  {
+   "storm": "syn_ts_570_2_1p5351",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 0.04899999964982271,
+   "his_state_mean_nodes": 0.0,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 202.63299997197464,
+      "jesse3": 201.85500012536068
+     },
+     "24": {
+      "legacy": 249.8190005715005,
+      "jesse3": 248.4760009321617
+     },
+     "48": {
+      "legacy": 267.14399984118063,
+      "jesse3": 265.17700088140555
+     },
+     "96": {
+      "legacy": 282.6989990110742,
+      "jesse3": 279.98500012466684
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 4.3320000022649765,
+      "jesse3": 4.1430000849068165
+     },
+     "telecom": {
+      "legacy": 163.4789994873572,
+      "jesse3": 162.35199954907876
+     },
+     "hospital": {
+      "legacy": 13.91000021994114,
+      "jesse3": 13.908000245690346
+     },
+     "subway": {
+      "legacy": 53.89799908816349,
+      "jesse3": 53.33299967052881
+     },
+     "water": {
+      "legacy": 16.67400000989437,
+      "jesse3": 16.442000076174736
+     },
+     "fuel": {
+      "legacy": 30.406000203453004,
+      "jesse3": 29.80700049828738
+     }
+    },
+    "flood_seeds": {
+     "legacy": 82.34500008379109,
+     "jesse3": 82.29600008414127
+    },
+    "site_mean_abs_change_96_points": 0.04779327688039203,
+    "site_mean_abs_change_points_per_horizon": [
+     0.016722838109835342,
+     0.025790400182132692,
+     0.035804833185443065,
+     0.04779327688039203
+    ],
+    "sites_up_10pts_96": 0,
+    "sites_down_10pts_96": 0,
+    "joined_power_mean_change_96_points": -0.1561982788083967,
+    "split_half_legacy_96_points": 0.1182153957864995,
+    "split_half_jesse3_96_points": 0.1165463200296063
+   }
+  },
+  {
+   "storm": "syn_ts_463_29_1p6644",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 0.3529999926686287,
+   "his_state_mean_nodes": 0.0,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 347.78100295364857,
+      "jesse3": 340.81900251156185
+     },
+     "24": {
+      "legacy": 453.56900338397827,
+      "jesse3": 448.5920018783072
+     },
+     "48": {
+      "legacy": 527.165002983762,
+      "jesse3": 520.9680022955872
+     },
+     "96": {
+      "legacy": 700.7970049463911,
+      "jesse3": 692.7320029706461
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 11.88100028585177,
+      "jesse3": 11.338000154006295
+     },
+     "telecom": {
+      "legacy": 408.1680022543296,
+      "jesse3": 405.20500146527775
+     },
+     "hospital": {
+      "legacy": 18.343000128865242,
+      "jesse3": 18.343000128865242
+     },
+     "subway": {
+      "legacy": 81.44800091907382,
+      "jesse3": 79.0250003633555
+     },
+     "water": {
+      "legacy": 28.96399986743927,
+      "jesse3": 28.512999817728996
+     },
+     "fuel": {
+      "legacy": 151.99300149083138,
+      "jesse3": 150.30800104141235
+     }
+    },
+    "flood_seeds": {
+     "legacy": 109.81700013950467,
+     "jesse3": 109.46400014683604
+    },
+    "site_mean_abs_change_96_points": 0.13434443920414313,
+    "site_mean_abs_change_points_per_horizon": [
+     0.11471674772597643,
+     0.08292411527036066,
+     0.1024715238635069,
+     0.13434443920414313
+    ],
+    "sites_up_10pts_96": 0,
+    "sites_down_10pts_96": 49,
+    "joined_power_mean_change_96_points": -0.4487604395417143,
+    "split_half_legacy_96_points": 0.20590589669924825,
+    "split_half_jesse3_96_points": 0.19784943590604598
+   }
+  },
+  {
+   "storm": "syn_ts_321_19_1p7614",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 0.3280000016093254,
+   "his_state_mean_nodes": 0.0,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 267.37999999220483,
+      "jesse3": 260.6130000143312
+     },
+     "24": {
+      "legacy": 382.71300165366847,
+      "jesse3": 377.93700153625105
+     },
+     "48": {
+      "legacy": 430.83300129242707,
+      "jesse3": 424.7020013454603
+     },
+     "96": {
+      "legacy": 591.5150014504325,
+      "jesse3": 583.6740017224802
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 7.226000068243593,
+      "jesse3": 6.689000037964433
+     },
+     "telecom": {
+      "legacy": 369.25900038925465,
+      "jesse3": 366.4160006889142
+     },
+     "hospital": {
+      "legacy": 17.76200010254979,
+      "jesse3": 17.76200010254979
+     },
+     "subway": {
+      "legacy": 78.09300051338505,
+      "jesse3": 75.78500031947624
+     },
+     "water": {
+      "legacy": 27.89100018143654,
+      "jesse3": 27.413000136613846
+     },
+     "fuel": {
+      "legacy": 91.28400019556284,
+      "jesse3": 89.60900043696165
+     }
+    },
+    "flood_seeds": {
+     "legacy": 108.36400014092214,
+     "jesse3": 108.03600013931282
+    },
+    "site_mean_abs_change_96_points": 0.13055689067724338,
+    "site_mean_abs_change_points_per_horizon": [
+     0.11219708031126215,
+     0.08027604265433552,
+     0.10199005044596168,
+     0.13055689067724338
+    ],
+    "sites_up_10pts_96": 0,
+    "sites_down_10pts_96": 49,
+    "joined_power_mean_change_96_points": -0.44380167791666075,
+    "split_half_legacy_96_points": 0.2433317903111804,
+    "split_half_jesse3_96_points": 0.23450497316268004
+   }
+  },
+  {
+   "storm": "syn_ts_831_27_1p9452",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 2.0129999946802855,
+   "his_state_mean_nodes": 0.0,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 557.2859998965869,
+      "jesse3": 500.63499969628174
+     },
+     "24": {
+      "legacy": 800.0720008092467,
+      "jesse3": 756.7570016751997
+     },
+     "48": {
+      "legacy": 987.8670009445632,
+      "jesse3": 947.7830011380138
+     },
+     "96": {
+      "legacy": 1609.5630020750687,
+      "jesse3": 1582.221001992235
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 14.909999900963157,
+      "jesse3": 13.404999938327819
+     },
+     "telecom": {
+      "legacy": 1049.7780021858634,
+      "jesse3": 1042.0470018441556
+     },
+     "hospital": {
+      "legacy": 29.151000007987022,
+      "jesse3": 28.891000002622604
+     },
+     "subway": {
+      "legacy": 145.77399967226665,
+      "jesse3": 129.34599991177674
+     },
+     "water": {
+      "legacy": 56.73100031912327,
+      "jesse3": 56.376000225543976
+     },
+     "fuel": {
+      "legacy": 313.2189999888651,
+      "jesse3": 312.1560000698082
+     }
+    },
+    "flood_seeds": {
+     "legacy": 174.38000004657079,
+     "jesse3": 172.3670000518905
+    },
+    "site_mean_abs_change_96_points": 0.549061139382642,
+    "site_mean_abs_change_points_per_horizon": [
+     1.006275083516358,
+     0.7907077345046193,
+     0.7409083570911643,
+     0.549061139382642
+    ],
+    "sites_up_10pts_96": 13,
+    "sites_down_10pts_96": 93,
+    "joined_power_mean_change_96_points": -1.2438016220126764,
+    "split_half_legacy_96_points": 0.6689456045513102,
+    "split_half_jesse3_96_points": 0.6778045017717642
+   }
+  },
+  {
+   "storm": "syn_ts_192_15_2p5752",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 3.1220000055618584,
+   "his_state_mean_nodes": 0.068,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1007.2490012885537,
+      "jesse3": 956.5420018403092
+     },
+     "24": {
+      "legacy": 1180.876001616707,
+      "jesse3": 1144.008001526352
+     },
+     "48": {
+      "legacy": 1531.3320019709645,
+      "jesse3": 1501.8320025941357
+     },
+     "96": {
+      "legacy": 1943.310002255952,
+      "jesse3": 1939.6610038565705
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 30.651999960420653,
+      "jesse3": 28.990000067977235
+     },
+     "telecom": {
+      "legacy": 1204.4440000551986,
+      "jesse3": 1209.1210001059808
+     },
+     "hospital": {
+      "legacy": 36.9180000834167,
+      "jesse3": 36.481000017374754
+     },
+     "subway": {
+      "legacy": 234.17799948900938,
+      "jesse3": 222.46700086211786
+     },
+     "water": {
+      "legacy": 63.307000423781574,
+      "jesse3": 63.09000045340508
+     },
+     "fuel": {
+      "legacy": 373.8110022441251,
+      "jesse3": 379.51200234971475
+     }
+    },
+    "flood_seeds": {
+     "legacy": 209.63199999404605,
+     "jesse3": 206.5099999884842
+    },
+    "site_mean_abs_change_96_points": 0.9475364742336203,
+    "site_mean_abs_change_points_per_horizon": [
+     1.2690258240468484,
+     1.2716096969833441,
+     1.1860375633736637,
+     0.9475364742336203
+    ],
+    "sites_up_10pts_96": 17,
+    "sites_down_10pts_96": 70,
+    "joined_power_mean_change_96_points": -1.3735536301185278,
+    "split_half_legacy_96_points": 0.42214720912607717,
+    "split_half_jesse3_96_points": 0.5426735783613413
+   }
+  },
+  {
+   "storm": "syn_ts_880_9_2p6632",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 5.615000024437904,
+   "his_state_mean_nodes": 0.15100000000000002,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1198.2309978146804,
+      "jesse3": 1117.7949964019936
+     },
+     "24": {
+      "legacy": 1442.4259991245344,
+      "jesse3": 1387.5209979447536
+     },
+     "48": {
+      "legacy": 1843.6370005522622,
+      "jesse3": 1768.9159983907593
+     },
+     "96": {
+      "legacy": 2233.8759964286583,
+      "jesse3": 2183.5789940226823
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 37.01899994025007,
+      "jesse3": 32.65599987888709
+     },
+     "telecom": {
+      "legacy": 1379.172998087015,
+      "jesse3": 1360.0309973029653
+     },
+     "hospital": {
+      "legacy": 42.95900026313029,
+      "jesse3": 42.422000153688714
+     },
+     "subway": {
+      "legacy": 269.7649999720743,
+      "jesse3": 255.17499953054357
+     },
+     "water": {
+      "legacy": 72.91800018586218,
+      "jesse3": 70.91899998951703
+     },
+     "fuel": {
+      "legacy": 432.0419979803264,
+      "jesse3": 422.37599716708064
+     }
+    },
+    "flood_seeds": {
+     "legacy": 276.4620002566371,
+     "jesse3": 270.8470002321992
+    },
+    "site_mean_abs_change_96_points": 1.788204129995075,
+    "site_mean_abs_change_points_per_horizon": [
+     1.8138019794684461,
+     1.7632643403763426,
+     1.859300307899772,
+     1.788204129995075
+    ],
+    "sites_up_10pts_96": 18,
+    "sites_down_10pts_96": 140,
+    "joined_power_mean_change_96_points": -3.6057851746801504,
+    "split_half_legacy_96_points": 0.5385970320451549,
+    "split_half_jesse3_96_points": 0.499791137950653
+   }
+  },
+  {
+   "storm": "syn_ts_514_13_2p7829",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 6.986999956890941,
+   "his_state_mean_nodes": 1.9429999999999998,
+   "t3_min_margin": -2.86102294633217e-09,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1240.87599693425,
+      "jesse3": 1177.5959935917053
+     },
+     "24": {
+      "legacy": 1550.0559944802662,
+      "jesse3": 1511.5049914671108
+     },
+     "48": {
+      "legacy": 1949.3329973495565,
+      "jesse3": 1856.6489985260414
+     },
+     "96": {
+      "legacy": 2545.603997762664,
+      "jesse3": 2490.200997256674
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 37.696000200579874,
+      "jesse3": 33.41600001230836
+     },
+     "telecom": {
+      "legacy": 1549.6849991002819,
+      "jesse3": 1547.6769987867447
+     },
+     "hospital": {
+      "legacy": 45.00799997895956,
+      "jesse3": 44.307999949902296
+     },
+     "subway": {
+      "legacy": 256.3550009421306,
+      "jesse3": 242.46199834428262
+     },
+     "water": {
+      "legacy": 84.88000005483627,
+      "jesse3": 81.23300015926361
+     },
+     "fuel": {
+      "legacy": 571.9799974858761,
+      "jesse3": 541.1050000041723
+     }
+    },
+    "flood_seeds": {
+     "legacy": 315.97899967164267,
+     "jesse3": 308.9919997147517
+    },
+    "site_mean_abs_change_96_points": 4.088894242766881,
+    "site_mean_abs_change_points_per_horizon": [
+     2.5136254296220013,
+     2.6416466687357554,
+     3.4428823527291414,
+     4.088894242766881
+    ],
+    "sites_up_10pts_96": 336,
+    "sites_down_10pts_96": 633,
+    "joined_power_mean_change_96_points": -3.537190238240921,
+    "split_half_legacy_96_points": 0.9129834403299588,
+    "split_half_jesse3_96_points": 0.7792968993572764
+   }
+  },
+  {
+   "storm": "syn_ts_914_26_3p4047",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 10.773999977856874,
+   "his_state_mean_nodes": 3.314,
+   "t3_min_margin": -2.562999729116555e-09,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1685.401001237682,
+      "jesse3": 1605.8450054007117
+     },
+     "24": {
+      "legacy": 2434.487004936207,
+      "jesse3": 2338.613014511997
+     },
+     "48": {
+      "legacy": 2768.637989808456,
+      "jesse3": 2703.6730174977565
+     },
+     "96": {
+      "legacy": 3477.6079909964465,
+      "jesse3": 3467.2660152262542
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 49.556000048760325,
+      "jesse3": 45.01299987663515
+     },
+     "telecom": {
+      "legacy": 2068.31800147146,
+      "jesse3": 2080.861003920436
+     },
+     "hospital": {
+      "legacy": 51.257000118494034,
+      "jesse3": 51.06200008094311
+     },
+     "subway": {
+      "legacy": 326.9749989071861,
+      "jesse3": 314.66999864857644
+     },
+     "water": {
+      "legacy": 115.55800002813339,
+      "jesse3": 113.60300000756979
+     },
+     "fuel": {
+      "legacy": 865.9439904224128,
+      "jesse3": 862.0570126920938
+     }
+    },
+    "flood_seeds": {
+     "legacy": 418.95100047905,
+     "jesse3": 408.1770005011931
+    },
+    "site_mean_abs_change_96_points": 4.389375321644183,
+    "site_mean_abs_change_points_per_horizon": [
+     4.230492711056363,
+     3.9561225816135464,
+     3.831407082390564,
+     4.389375321644183
+    ],
+    "sites_up_10pts_96": 351,
+    "sites_down_10pts_96": 182,
+    "joined_power_mean_change_96_points": -3.780991870194119,
+    "split_half_legacy_96_points": 0.37355140083092947,
+    "split_half_jesse3_96_points": 0.43087755569799857
+   }
+  },
+  {
+   "storm": "syn_ts_999_12_3p44",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 8.840000043506734,
+   "his_state_mean_nodes": 2.685,
+   "t3_min_margin": -4.887580867807273e-09,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1511.6769979718374,
+      "jesse3": 1462.3739973965567
+     },
+     "24": {
+      "legacy": 2229.1549996035174,
+      "jesse3": 2102.1959987455048
+     },
+     "48": {
+      "legacy": 2598.1889922172995,
+      "jesse3": 2509.2420092244865
+     },
+     "96": {
+      "legacy": 3237.9399925979087,
+      "jesse3": 3152.087010183721
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 47.28999992471654,
+      "jesse3": 43.341000132029876
+     },
+     "telecom": {
+      "legacy": 1931.499000079697,
+      "jesse3": 1895.9630007302621
+     },
+     "hospital": {
+      "legacy": 49.607000052928925,
+      "jesse3": 49.022999957203865
+     },
+     "subway": {
+      "legacy": 316.253001003759,
+      "jesse3": 310.0230006510392
+     },
+     "water": {
+      "legacy": 107.61799997091293,
+      "jesse3": 102.51499983668327
+     },
+     "fuel": {
+      "legacy": 785.6729915658943,
+      "jesse3": 751.2220088765025
+     }
+    },
+    "flood_seeds": {
+     "legacy": 372.0899998944951,
+     "jesse3": 363.2499998509884
+    },
+    "site_mean_abs_change_96_points": 5.2217779340266715,
+    "site_mean_abs_change_points_per_horizon": [
+     3.6067244073629703,
+     4.345385963198104,
+     3.9807893053440626,
+     5.2217779340266715
+    ],
+    "sites_up_10pts_96": 344,
+    "sites_down_10pts_96": 1168,
+    "joined_power_mean_change_96_points": -3.2834709041813492,
+    "split_half_legacy_96_points": 0.9586904234998854,
+    "split_half_jesse3_96_points": 0.9082010904457967
+   }
+  },
+  {
+   "storm": "syn2_t817c20_wl1p935",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 0.0,
+   "his_state_mean_nodes": 0.0,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 101.05000019387808,
+      "jesse3": 101.05000019387808
+     },
+     "24": {
+      "legacy": 119.89400020963512,
+      "jesse3": 119.89400020963512
+     },
+     "48": {
+      "legacy": 127.99000004224945,
+      "jesse3": 127.99000004224945
+     },
+     "96": {
+      "legacy": 135.93299998587463,
+      "jesse3": 135.93299998587463
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 2.5639999508857727,
+      "jesse3": 2.5639999508857727
+     },
+     "telecom": {
+      "legacy": 84.39500011294149,
+      "jesse3": 84.39500011294149
+     },
+     "hospital": {
+      "legacy": 8.805000125430524,
+      "jesse3": 8.805000125430524
+     },
+     "subway": {
+      "legacy": 10.048999801278114,
+      "jesse3": 10.048999801278114
+     },
+     "water": {
+      "legacy": 11.981000311672688,
+      "jesse3": 11.981000311672688
+     },
+     "fuel": {
+      "legacy": 18.138999683666043,
+      "jesse3": 18.138999683666043
+     }
+    },
+    "flood_seeds": {
+     "legacy": 59.49100023135543,
+     "jesse3": 59.49100023135543
+    },
+    "site_mean_abs_change_96_points": 0.0,
+    "site_mean_abs_change_points_per_horizon": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sites_up_10pts_96": 0,
+    "sites_down_10pts_96": 0,
+    "joined_power_mean_change_96_points": 0.0,
+    "split_half_legacy_96_points": 0.05812870425324157,
+    "split_half_jesse3_96_points": 0.05812870425324157
+   }
+  },
+  {
+   "storm": "syn2_t296c32_wl2p002",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 0.0010000000474974513,
+   "his_state_mean_nodes": 0.0,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 160.34400115639437,
+      "jesse3": 160.3120011552237
+     },
+     "24": {
+      "legacy": 172.5170008968562,
+      "jesse3": 172.4730008947663
+     },
+     "48": {
+      "legacy": 187.6630010997178,
+      "jesse3": 187.5930010965094
+     },
+     "96": {
+      "legacy": 196.6570012839511,
+      "jesse3": 196.57100127998274
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 3.7350000804290175,
+      "jesse3": 3.7300000801915303
+     },
+     "telecom": {
+      "legacy": 122.70900001237169,
+      "jesse3": 122.67900001094677
+     },
+     "hospital": {
+      "legacy": 11.358000064268708,
+      "jesse3": 11.358000064268708
+     },
+     "subway": {
+      "legacy": 13.740000372054055,
+      "jesse3": 13.715000370983034
+     },
+     "water": {
+      "legacy": 13.620000046561472,
+      "jesse3": 13.611000046133995
+     },
+     "fuel": {
+      "legacy": 31.49500070826616,
+      "jesse3": 31.478000707458705
+     }
+    },
+    "flood_seeds": {
+     "legacy": 67.46500016364735,
+     "jesse3": 67.46400016359985
+    },
+    "site_mean_abs_change_96_points": 0.0013801958589049188,
+    "site_mean_abs_change_points_per_horizon": [
+     0.0005135612449153022,
+     0.0007061467194653804,
+     0.0011234152336447804,
+     0.0013801958589049188
+    ],
+    "sites_up_10pts_96": 0,
+    "sites_down_10pts_96": 0,
+    "joined_power_mean_change_96_points": -0.004132231601229138,
+    "split_half_legacy_96_points": 0.09465576583721955,
+    "split_half_jesse3_96_points": 0.09189537411567306
+   }
+  },
+  {
+   "storm": "syn2_t931w15_wl2p070",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 0.015999999712221324,
+   "his_state_mean_nodes": 0.0,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 169.69099968508817,
+      "jesse3": 169.62199979368597
+     },
+     "24": {
+      "legacy": 219.51199996634386,
+      "jesse3": 219.2640001148684
+     },
+     "48": {
+      "legacy": 234.0429998813197,
+      "jesse3": 233.55400005716365
+     },
+     "96": {
+      "legacy": 247.79599934676662,
+      "jesse3": 247.04299959295895
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 3.613000001758337,
+      "jesse3": 3.54500001471024
+     },
+     "telecom": {
+      "legacy": 145.7239995765267,
+      "jesse3": 145.45799962827004
+     },
+     "hospital": {
+      "legacy": 13.083000093698502,
+      "jesse3": 13.083000093698502
+     },
+     "subway": {
+      "legacy": 44.47599960945081,
+      "jesse3": 44.346999748260714
+     },
+     "water": {
+      "legacy": 15.494999937713146,
+      "jesse3": 15.407999958842993
+     },
+     "fuel": {
+      "legacy": 25.405000127619132,
+      "jesse3": 25.202000149176456
+     }
+    },
+    "flood_seeds": {
+     "legacy": 77.36899994988926,
+     "jesse3": 77.35299995017704
+    },
+    "site_mean_abs_change_96_points": 0.015487080440896724,
+    "site_mean_abs_change_points_per_horizon": [
+     0.004509711440648424,
+     0.007382443908523081,
+     0.011250201454351738,
+     0.015487080440896724
+    ],
+    "sites_up_10pts_96": 0,
+    "sites_down_10pts_96": 0,
+    "joined_power_mean_change_96_points": -0.05619833640338591,
+    "split_half_legacy_96_points": 0.1696035652292127,
+    "split_half_jesse3_96_points": 0.1621890265020479
+   }
+  },
+  {
+   "storm": "syn2_t504c15_wl2p205",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 0.1900000050663948,
+   "his_state_mean_nodes": 0.0,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 231.82599978800863,
+      "jesse3": 227.92199976090342
+     },
+     "24": {
+      "legacy": 304.56700082239695,
+      "jesse3": 301.1300008879043
+     },
+     "48": {
+      "legacy": 332.8210009029135,
+      "jesse3": 328.25700089300517
+     },
+     "96": {
+      "legacy": 378.9390019282,
+      "jesse3": 372.8350021180231
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 5.793000003672205,
+      "jesse3": 5.381999960518442
+     },
+     "telecom": {
+      "legacy": 225.8430004491238,
+      "jesse3": 223.67900071840268
+     },
+     "hospital": {
+      "legacy": 15.651999967638403,
+      "jesse3": 15.651999967638403
+     },
+     "subway": {
+      "legacy": 67.79100054909941,
+      "jesse3": 66.16100061358884
+     },
+     "water": {
+      "legacy": 20.878000302240252,
+      "jesse3": 20.41700024716556
+     },
+     "fuel": {
+      "legacy": 42.98200065642595,
+      "jesse3": 41.54400061070919
+     }
+    },
+    "flood_seeds": {
+     "legacy": 97.00999972433783,
+     "jesse3": 96.81999971927144
+    },
+    "site_mean_abs_change_96_points": 0.10043331570817207,
+    "site_mean_abs_change_points_per_horizon": [
+     0.06483710858067508,
+     0.05737442035309324,
+     0.07542930859356432,
+     0.10043331570817207
+    ],
+    "sites_up_10pts_96": 0,
+    "sites_down_10pts_96": 0,
+    "joined_power_mean_change_96_points": -0.3396694571518701,
+    "split_half_legacy_96_points": 0.43084584526664454,
+    "split_half_jesse3_96_points": 0.4348901500203501
+   }
+  },
+  {
+   "storm": "syn2_t910c36_wl2p272",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 0.3280000016093254,
+   "his_state_mean_nodes": 0.0,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 334.62700005061924,
+      "jesse3": 327.2130003425991
+     },
+     "24": {
+      "legacy": 412.6610012567835,
+      "jesse3": 404.7490032982314
+     },
+     "48": {
+      "legacy": 467.5430016743485,
+      "jesse3": 457.04600132093765
+     },
+     "96": {
+      "legacy": 622.6170047972118,
+      "jesse3": 610.8140042845625
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 8.209000092349015,
+      "jesse3": 7.599000055692159
+     },
+     "telecom": {
+      "legacy": 386.60500239860266,
+      "jesse3": 381.84200254350435
+     },
+     "hospital": {
+      "legacy": 18.039000030606985,
+      "jesse3": 18.029000010341406
+     },
+     "subway": {
+      "legacy": 78.09900080878288,
+      "jesse3": 75.15300055779517
+     },
+     "water": {
+      "legacy": 28.8070001155138,
+      "jesse3": 27.58400009572506
+     },
+     "fuel": {
+      "legacy": 102.8580013513565,
+      "jesse3": 100.6070010215044
+     }
+    },
+    "flood_seeds": {
+     "legacy": 108.43599999439903,
+     "jesse3": 108.1079999927897
+    },
+    "site_mean_abs_change_96_points": 0.19882845010510086,
+    "site_mean_abs_change_points_per_horizon": [
+     0.1271384990088943,
+     0.1351307675136602,
+     0.1766169203983094,
+     0.19882845010510086
+    ],
+    "sites_up_10pts_96": 0,
+    "sites_down_10pts_96": 66,
+    "joined_power_mean_change_96_points": -0.5041322616998813,
+    "split_half_legacy_96_points": 0.247119166427194,
+    "split_half_jesse3_96_points": 0.2298185581951506
+   }
+  },
+  {
+   "storm": "syn2_t736c42_wl2p339",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 0.5320000033825636,
+   "his_state_mean_nodes": 0.0,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 301.65300078399014,
+      "jesse3": 289.3570008536335
+     },
+     "24": {
+      "legacy": 473.7669991774019,
+      "jesse3": 466.3270008213585
+     },
+     "48": {
+      "legacy": 542.4029996123863,
+      "jesse3": 533.8299999587471
+     },
+     "96": {
+      "legacy": 843.7589973114664,
+      "jesse3": 834.2649979629787
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 8.46299993339926,
+      "jesse3": 7.856999883428216
+     },
+     "telecom": {
+      "legacy": 539.8159983578371,
+      "jesse3": 536.3419987625675
+     },
+     "hospital": {
+      "legacy": 19.766000129282475,
+      "jesse3": 19.766000129282475
+     },
+     "subway": {
+      "legacy": 90.1130001625279,
+      "jesse3": 86.72800005611498
+     },
+     "water": {
+      "legacy": 35.42900013527833,
+      "jesse3": 35.045000072335824
+     },
+     "fuel": {
+      "legacy": 150.17199859314132,
+      "jesse3": 148.52699905924965
+     }
+    },
+    "flood_seeds": {
+     "legacy": 121.15299988782499,
+     "jesse3": 120.62099988444243
+    },
+    "site_mean_abs_change_96_points": 0.16764563137955057,
+    "site_mean_abs_change_points_per_horizon": [
+     0.20991814877624757,
+     0.13198520744559009,
+     0.15045738398766914,
+     0.16764563137955057
+    ],
+    "sites_up_10pts_96": 2,
+    "sites_down_10pts_96": 51,
+    "joined_power_mean_change_96_points": -0.5008264875793753,
+    "split_half_legacy_96_points": 0.9692504264743435,
+    "split_half_jesse3_96_points": 0.9788154906631676
+   }
+  },
+  {
+   "storm": "syn2_t25w17_wl2p408",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 0.7809999957680702,
+   "his_state_mean_nodes": 0.0,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 451.4210001929896,
+      "jesse3": 433.12300068489276
+     },
+     "24": {
+      "legacy": 620.776005582884,
+      "jesse3": 602.7080048131756
+     },
+     "48": {
+      "legacy": 728.9350049804198,
+      "jesse3": 708.8490046486259
+     },
+     "96": {
+      "legacy": 1144.575009441818,
+      "jesse3": 1125.5850070732413
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 12.237000095192343,
+      "jesse3": 11.39499991061166
+     },
+     "telecom": {
+      "legacy": 731.4940041014925,
+      "jesse3": 723.9120025001466
+     },
+     "hospital": {
+      "legacy": 22.547000162303448,
+      "jesse3": 22.511000156402588
+     },
+     "subway": {
+      "legacy": 108.54400022106711,
+      "jesse3": 101.43699990550522
+     },
+     "water": {
+      "legacy": 43.66600037924945,
+      "jesse3": 42.471000423654914
+     },
+     "fuel": {
+      "legacy": 226.0870044825133,
+      "jesse3": 223.85900417692028
+     }
+    },
+    "flood_seeds": {
+     "legacy": 134.3389999254141,
+     "jesse3": 133.55799992964603
+    },
+    "site_mean_abs_change_96_points": 0.32701014767231573,
+    "site_mean_abs_change_points_per_horizon": [
+     0.3112180991525907,
+     0.30746270352121086,
+     0.34000963658353583,
+     0.32701014767231573
+    ],
+    "sites_up_10pts_96": 0,
+    "sites_down_10pts_96": 43,
+    "joined_power_mean_change_96_points": -0.6958679211410609,
+    "split_half_legacy_96_points": 0.3221634109790748,
+    "split_half_jesse3_96_points": 0.33410371663017474
+   }
+  },
+  {
+   "storm": "syn2_t354w10_wl2p544",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 1.4579999968409538,
+   "his_state_mean_nodes": 0.0,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 801.5280073705362,
+      "jesse3": 771.3380067615071
+     },
+     "24": {
+      "legacy": 912.7270011926303,
+      "jesse3": 884.6909985481761
+     },
+     "48": {
+      "legacy": 1216.5480006972793,
+      "jesse3": 1191.5309987968067
+     },
+     "96": {
+      "legacy": 1619.434998136363,
+      "jesse3": 1602.3529964431655
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 24.281000113114715,
+      "jesse3": 23.435000132769346
+     },
+     "telecom": {
+      "legacy": 996.6459987214766,
+      "jesse3": 987.3769964844687
+     },
+     "hospital": {
+      "legacy": 31.48899994790554,
+      "jesse3": 31.29899999499321
+     },
+     "subway": {
+      "legacy": 186.36000046040863,
+      "jesse3": 180.65600080788136
+     },
+     "water": {
+      "legacy": 55.08700014650822,
+      "jesse3": 54.49500012397766
+     },
+     "fuel": {
+      "legacy": 325.57199874694925,
+      "jesse3": 325.0909988990752
+     }
+    },
+    "flood_seeds": {
+     "legacy": 158.84000019007362,
+     "jesse3": 157.38200019323267
+    },
+    "site_mean_abs_change_96_points": 0.33304443274581447,
+    "site_mean_abs_change_points_per_horizon": [
+     0.5216498184387766,
+     0.49073987774324623,
+     0.45718185812235773,
+     0.33304443274581447
+    ],
+    "sites_up_10pts_96": 2,
+    "sites_down_10pts_96": 67,
+    "joined_power_mean_change_96_points": -0.699173537475511,
+    "split_half_legacy_96_points": 0.2374258288156162,
+    "split_half_jesse3_96_points": 0.2445515663068741
+   }
+  },
+  {
+   "storm": "syn2_t589w12_wl2p614",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 1.8950000386685133,
+   "his_state_mean_nodes": 0.0,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 517.7809960594168,
+      "jesse3": 462.5949947567424
+     },
+     "24": {
+      "legacy": 783.5860013687052,
+      "jesse3": 742.2839991275687
+     },
+     "48": {
+      "legacy": 951.1200003323611,
+      "jesse3": 912.4059996110154
+     },
+     "96": {
+      "legacy": 1577.7370037689107,
+      "jesse3": 1550.7610035060206
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 14.191000094637275,
+      "jesse3": 12.760999975726008
+     },
+     "telecom": {
+      "legacy": 1030.6430026373127,
+      "jesse3": 1023.4080018639797
+     },
+     "hospital": {
+      "legacy": 28.27499982714653,
+      "jesse3": 28.04799982905388
+     },
+     "subway": {
+      "legacy": 140.20100048650056,
+      "jesse3": 123.57600039010867
+     },
+     "water": {
+      "legacy": 55.86300030350685,
+      "jesse3": 55.539000660181046
+     },
+     "fuel": {
+      "legacy": 308.5640004198067,
+      "jesse3": 307.4290007869713
+     }
+    },
+    "flood_seeds": {
+     "legacy": 170.9530001707608,
+     "jesse3": 169.05800013209227
+    },
+    "site_mean_abs_change_96_points": 0.5414219209265195,
+    "site_mean_abs_change_points_per_horizon": [
+     0.981255034493712,
+     0.7571497657059035,
+     0.7173808501199184,
+     0.5414219209265195
+    ],
+    "sites_up_10pts_96": 13,
+    "sites_down_10pts_96": 94,
+    "joined_power_mean_change_96_points": -1.1818182800919557,
+    "split_half_legacy_96_points": 0.539784812667534,
+    "split_half_jesse3_96_points": 0.5396564169218152
+   }
+  },
+  {
+   "storm": "syn2_t748c28_wl2p684",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 2.351000040769577,
+   "his_state_mean_nodes": 0.065,
+   "t3_min_margin": -2.384185793236071e-09,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 901.1179969027871,
+      "jesse3": 867.8209976345534
+     },
+     "24": {
+      "legacy": 1093.5279978967737,
+      "jesse3": 1065.2029997614445
+     },
+     "48": {
+      "legacy": 1439.968998917262,
+      "jesse3": 1420.2279999435414
+     },
+     "96": {
+      "legacy": 1815.31499687233,
+      "jesse3": 1818.113999841269
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 26.599999988102354,
+      "jesse3": 25.386000003200024
+     },
+     "telecom": {
+      "legacy": 1126.7629959714832,
+      "jesse3": 1133.288999726763
+     },
+     "hospital": {
+      "legacy": 35.25200021266937,
+      "jesse3": 34.907000094652176
+     },
+     "subway": {
+      "legacy": 221.01600003940985,
+      "jesse3": 213.44899958069436
+     },
+     "water": {
+      "legacy": 60.628000659751706,
+      "jesse3": 60.546000471222214
+     },
+     "fuel": {
+      "legacy": 345.0560000009136,
+      "jesse3": 350.53699996473733
+     }
+    },
+    "flood_seeds": {
+     "legacy": 185.19499970343895,
+     "jesse3": 182.84399966266938
+    },
+    "site_mean_abs_change_96_points": 0.6865832555981999,
+    "site_mean_abs_change_points_per_horizon": [
+     0.7668271510628796,
+     0.7525758134975253,
+     0.713480978046489,
+     0.6865832555981999
+    ],
+    "sites_up_10pts_96": 2,
+    "sites_down_10pts_96": 51,
+    "joined_power_mean_change_96_points": -1.0033057726465535,
+    "split_half_legacy_96_points": 0.7481620515744682,
+    "split_half_jesse3_96_points": 0.8517409533092161
+   }
+  },
+  {
+   "storm": "syn2_t731c2_wl2p755",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 2.813000053167343,
+   "his_state_mean_nodes": 0.068,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 773.3060041174758,
+      "jesse3": 732.425003096112
+     },
+     "24": {
+      "legacy": 995.3430044546258,
+      "jesse3": 958.4720064470312
+     },
+     "48": {
+      "legacy": 1197.8880042519886,
+      "jesse3": 1162.9840069032507
+     },
+     "96": {
+      "legacy": 1810.53300530056,
+      "jesse3": 1804.1920095377136
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 24.375999849755317,
+      "jesse3": 22.70400007115677
+     },
+     "telecom": {
+      "legacy": 1156.4950018348172,
+      "jesse3": 1160.8370037532877
+     },
+     "hospital": {
+      "legacy": 32.02199996449053,
+      "jesse3": 31.492999920621514
+     },
+     "subway": {
+      "legacy": 169.57199932972435,
+      "jesse3": 155.67100025666878
+     },
+     "water": {
+      "legacy": 60.37300034519285,
+      "jesse3": 60.13400027062744
+     },
+     "fuel": {
+      "legacy": 367.69500397657976,
+      "jesse3": 373.3530052653514
+     }
+    },
+    "flood_seeds": {
+     "legacy": 200.76900024549104,
+     "jesse3": 197.9560001923237
+    },
+    "site_mean_abs_change_96_points": 0.8366714604830426,
+    "site_mean_abs_change_points_per_horizon": [
+     0.8511475033528537,
+     0.8258224803586826,
+     0.9069491093704016,
+     0.8366714604830426
+    ],
+    "sites_up_10pts_96": 4,
+    "sites_down_10pts_96": 64,
+    "joined_power_mean_change_96_points": -1.3818179988417743,
+    "split_half_legacy_96_points": 0.4886214644494932,
+    "split_half_jesse3_96_points": 0.6027282917584499
+   }
+  },
+  {
+   "storm": "syn2_t853c18_wl2p880",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 3.709999977843836,
+   "his_state_mean_nodes": 0.072,
+   "t3_min_margin": -3.0994415228802197e-09,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 725.6549973945366,
+      "jesse3": 632.4839994689682
+     },
+     "24": {
+      "legacy": 979.8939934459049,
+      "jesse3": 905.6529943281785
+     },
+     "48": {
+      "legacy": 1202.8359953375766,
+      "jesse3": 1136.938996359706
+     },
+     "96": {
+      "legacy": 1863.5589903044747,
+      "jesse3": 1841.1539922838565
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 19.856000052765012,
+      "jesse3": 17.25100024137646
+     },
+     "telecom": {
+      "legacy": 1205.7479948095279,
+      "jesse3": 1209.9649956887588
+     },
+     "hospital": {
+      "legacy": 33.936999993398786,
+      "jesse3": 33.27299982123077
+     },
+     "subway": {
+      "legacy": 181.83099989034235,
+      "jesse3": 153.458000787301
+     },
+     "water": {
+      "legacy": 62.75299966800958,
+      "jesse3": 62.39599951170385
+     },
+     "fuel": {
+      "legacy": 359.4339958904311,
+      "jesse3": 364.81099623348564
+     }
+    },
+    "flood_seeds": {
+     "legacy": 228.21400058385916,
+     "jesse3": 224.50400060601532
+    },
+    "site_mean_abs_change_96_points": 1.3327074202771974,
+    "site_mean_abs_change_points_per_horizon": [
+     1.9770341627437293,
+     1.711009452256231,
+     1.686807889264505,
+     1.3327074202771974
+    ],
+    "sites_up_10pts_96": 25,
+    "sites_down_10pts_96": 96,
+    "joined_power_mean_change_96_points": -2.1528924061062416,
+    "split_half_legacy_96_points": 0.4319370031336484,
+    "split_half_jesse3_96_points": 0.539367592787719
+   }
+  },
+  {
+   "storm": "syn2_t760w7_wl2p959",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 4.366000030189753,
+   "his_state_mean_nodes": 0.065,
+   "t3_min_margin": -2.384185793236071e-09,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1132.5650041621411,
+      "jesse3": 1040.3460033165757
+     },
+     "24": {
+      "legacy": 1368.971004607156,
+      "jesse3": 1263.594002830563
+     },
+     "48": {
+      "legacy": 1743.770003292011,
+      "jesse3": 1652.5570038520964
+     },
+     "96": {
+      "legacy": 2189.9690040504793,
+      "jesse3": 2108.569011156331
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 33.53800010075793,
+      "jesse3": 30.87800013355445
+     },
+     "telecom": {
+      "legacy": 1346.4780019606696,
+      "jesse3": 1313.8610056611942
+     },
+     "hospital": {
+      "legacy": 40.57199998013675,
+      "jesse3": 39.772000063210726
+     },
+     "subway": {
+      "legacy": 248.4760004747659,
+      "jesse3": 233.9240015585674
+     },
+     "water": {
+      "legacy": 71.84000017307699,
+      "jesse3": 68.88300036266446
+     },
+     "fuel": {
+      "legacy": 449.06500136107206,
+      "jesse3": 421.25100337713957
+     }
+    },
+    "flood_seeds": {
+     "legacy": 245.6320002474822,
+     "jesse3": 241.26600021729246
+    },
+    "site_mean_abs_change_96_points": 2.143957682235351,
+    "site_mean_abs_change_points_per_horizon": [
+     1.9113304495300736,
+     2.2749960114354364,
+     2.1151500480367456,
+     2.143957682235351
+    ],
+    "sites_up_10pts_96": 17,
+    "sites_down_10pts_96": 72,
+    "joined_power_mean_change_96_points": -2.1958677415651353,
+    "split_half_legacy_96_points": 0.6891671820902275,
+    "split_half_jesse3_96_points": 0.6761356113751167
+   }
+  },
+  {
+   "storm": "syn2_t51w23_wl3p011",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 4.817999981343746,
+   "his_state_mean_nodes": 0.078,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 853.5580071671866,
+      "jesse3": 750.5680076704593
+     },
+     "24": {
+      "legacy": 1096.1860076938756,
+      "jesse3": 1012.7250101158861
+     },
+     "48": {
+      "legacy": 1351.997006600257,
+      "jesse3": 1270.1900082135107
+     },
+     "96": {
+      "legacy": 2003.8070114444708,
+      "jesse3": 1969.6950135515071
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 26.582000062800944,
+      "jesse3": 22.483999998075888
+     },
+     "telecom": {
+      "legacy": 1295.2210059042554,
+      "jesse3": 1289.0370069628116
+     },
+     "hospital": {
+      "legacy": 37.93400007986929,
+      "jesse3": 37.09299994609319
+     },
+     "subway": {
+      "legacy": 185.5220002150163,
+      "jesse3": 163.04200014774688
+     },
+     "water": {
+      "legacy": 67.09800019511022,
+      "jesse3": 66.00000029755756
+     },
+     "fuel": {
+      "legacy": 391.45000498741865,
+      "jesse3": 392.03900619922206
+     }
+    },
+    "flood_seeds": {
+     "legacy": 257.09100022900384,
+     "jesse3": 252.2730002476601
+    },
+    "site_mean_abs_change_96_points": 1.5339752614828905,
+    "site_mean_abs_change_points_per_horizon": [
+     2.0601829632751576,
+     1.8011073436145033,
+     1.88748192546859,
+     1.5339752614828905
+    ],
+    "sites_up_10pts_96": 29,
+    "sites_down_10pts_96": 166,
+    "joined_power_mean_change_96_points": -3.3867769129959138,
+    "split_half_legacy_96_points": 0.6826193942092783,
+    "split_half_jesse3_96_points": 0.652897063133958
+   }
+  },
+  {
+   "storm": "syn2_t512w18_wl3p089",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 5.576999977231026,
+   "his_state_mean_nodes": 0.15100000000000002,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1210.9819996943697,
+      "jesse3": 1103.9569995353231
+     },
+     "24": {
+      "legacy": 1459.8989970555995,
+      "jesse3": 1355.4349952284247
+     },
+     "48": {
+      "legacy": 1796.8119959766045,
+      "jesse3": 1711.429995432729
+     },
+     "96": {
+      "legacy": 2199.202992942068,
+      "jesse3": 2150.177991444012
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 36.39199989545159,
+      "jesse3": 32.13899978681002
+     },
+     "telecom": {
+      "legacy": 1365.5029967970913,
+      "jesse3": 1349.7519957276527
+     },
+     "hospital": {
+      "legacy": 42.66400002245791,
+      "jesse3": 42.021000023698434
+     },
+     "subway": {
+      "legacy": 273.17299887060653,
+      "jesse3": 249.68999903160147
+     },
+     "water": {
+      "legacy": 72.02300017571542,
+      "jesse3": 70.37800026067998
+     },
+     "fuel": {
+      "legacy": 409.447997180745,
+      "jesse3": 406.19799661356956
+     }
+    },
+    "flood_seeds": {
+     "legacy": 275.1860004174523,
+     "jesse3": 269.6090004402213
+    },
+    "site_mean_abs_change_96_points": 1.7692345066519632,
+    "site_mean_abs_change_points_per_horizon": [
+     2.197223572891721,
+     2.191301598396709,
+     1.986615316490349,
+     1.7692345066519632
+    ],
+    "sites_up_10pts_96": 15,
+    "sites_down_10pts_96": 172,
+    "joined_power_mean_change_96_points": -3.5148761228442744,
+    "split_half_legacy_96_points": 0.5407478076269361,
+    "split_half_jesse3_96_points": 0.47857464237198116
+   }
+  },
+  {
+   "storm": "syn2_t78w9_wl3p232",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 6.909999925643206,
+   "his_state_mean_nodes": 1.941,
+   "t3_min_margin": -4.887580867807273e-09,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1444.952998072491,
+      "jesse3": 1353.1739987339824
+     },
+     "24": {
+      "legacy": 1967.681999223074,
+      "jesse3": 1836.348993771826
+     },
+     "48": {
+      "legacy": 2391.0849859107984,
+      "jesse3": 2232.3380033951253
+     },
+     "96": {
+      "legacy": 3016.7189809716074,
+      "jesse3": 2834.6660043596057
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 42.74799999338575,
+      "jesse3": 39.75799982401077
+     },
+     "telecom": {
+      "legacy": 1787.3059931542957,
+      "jesse3": 1717.9700021996396
+     },
+     "hospital": {
+      "legacy": 47.87400011718273,
+      "jesse3": 46.80600002408028
+     },
+     "subway": {
+      "legacy": 298.29000020679086,
+      "jesse3": 286.66199884109665
+     },
+     "water": {
+      "legacy": 100.67500016093254,
+      "jesse3": 92.4800001680851
+     },
+     "fuel": {
+      "legacy": 739.8259873390198,
+      "jesse3": 650.9900033026934
+     }
+    },
+    "flood_seeds": {
+     "legacy": 312.83399934892077,
+     "jesse3": 305.92399942327756
+    },
+    "site_mean_abs_change_96_points": 6.12092725070553,
+    "site_mean_abs_change_points_per_horizon": [
+     2.8683517925760973,
+     3.754180807762205,
+     4.468030549851944,
+     6.12092725070553
+    ],
+    "sites_up_10pts_96": 333,
+    "sites_down_10pts_96": 1227,
+    "joined_power_mean_change_96_points": -2.4512398076890234,
+    "split_half_legacy_96_points": 0.8905472748652351,
+    "split_half_jesse3_96_points": 0.6153746037655053
+   }
+  },
+  {
+   "storm": "syn2_t546c20_wl3p299",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 7.536999963223934,
+   "his_state_mean_nodes": 2.026,
+   "t3_min_margin": -6.198883045760439e-09,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1368.4450020092772,
+      "jesse3": 1277.2300042459974
+     },
+     "24": {
+      "legacy": 1887.8240021282109,
+      "jesse3": 1740.3489994332194
+     },
+     "48": {
+      "legacy": 2235.4430040610023,
+      "jesse3": 2094.019002264482
+     },
+     "96": {
+      "legacy": 2767.6290029527154,
+      "jesse3": 2596.5100015761564
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 42.56600002455525,
+      "jesse3": 37.41799998446368
+     },
+     "telecom": {
+      "legacy": 1680.1870014886372,
+      "jesse3": 1604.1389993146295
+     },
+     "hospital": {
+      "legacy": 47.21900026500225,
+      "jesse3": 45.9700001180172
+     },
+     "subway": {
+      "legacy": 300.44999942881986,
+      "jesse3": 281.50899993930943
+     },
+     "water": {
+      "legacy": 92.43400010466576,
+      "jesse3": 84.45500004291534
+     },
+     "fuel": {
+      "legacy": 604.7730016410351,
+      "jesse3": 543.0190021768212
+     }
+    },
+    "flood_seeds": {
+     "legacy": 331.73199982207734,
+     "jesse3": 324.1949998588534
+    },
+    "site_mean_abs_change_96_points": 6.205729393934859,
+    "site_mean_abs_change_points_per_horizon": [
+     2.9177819968093157,
+     4.083245087989602,
+     4.30223078249591,
+     6.205729393934859
+    ],
+    "sites_up_10pts_96": 327,
+    "sites_down_10pts_96": 1291,
+    "joined_power_mean_change_96_points": -4.227272760169195,
+    "split_half_legacy_96_points": 1.1287754983921454,
+    "split_half_jesse3_96_points": 0.8419195633014517
+   }
+  },
+  {
+   "storm": "syn2_t858w3_wl3p342",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 7.944999990053475,
+   "his_state_mean_nodes": 2.117,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1522.6459998987848,
+      "jesse3": 1426.8370010773651
+     },
+     "24": {
+      "legacy": 2176.277997797937,
+      "jesse3": 2006.0070025178138
+     },
+     "48": {
+      "legacy": 2570.1370088495314,
+      "jesse3": 2422.702995724976
+     },
+     "96": {
+      "legacy": 3054.1960139077855,
+      "jesse3": 2853.045994208893
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 46.89700018870644,
+      "jesse3": 42.46300000429619
+     },
+     "telecom": {
+      "legacy": 1808.7560057995142,
+      "jesse3": 1716.3519958866527
+     },
+     "hospital": {
+      "legacy": 48.747999891638756,
+      "jesse3": 47.558999836444855
+     },
+     "subway": {
+      "legacy": 330.99700199998915,
+      "jesse3": 315.90300046955235
+     },
+     "water": {
+      "legacy": 100.6109998524189,
+      "jesse3": 91.5170000642538
+     },
+     "fuel": {
+      "legacy": 718.187006175518,
+      "jesse3": 639.2519979476929
+     }
+    },
+    "flood_seeds": {
+     "legacy": 343.43499999516644,
+     "jesse3": 335.49000000511296
+    },
+    "site_mean_abs_change_96_points": 6.768063252626677,
+    "site_mean_abs_change_points_per_horizon": [
+     3.0403948177256486,
+     4.4649493882419575,
+     4.452447667223948,
+     6.768063252626677
+    ],
+    "sites_up_10pts_96": 328,
+    "sites_down_10pts_96": 1291,
+    "joined_power_mean_change_96_points": -3.621487753477317,
+    "split_half_legacy_96_points": 1.3319849821106209,
+    "split_half_jesse3_96_points": 0.7953135951662347
+   }
+  },
+  {
+   "storm": "syn2_t870w11_wl3p407",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 8.501999906962737,
+   "his_state_mean_nodes": 2.309,
+   "t3_min_margin": -4.887580867807273e-09,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1409.2569940739777,
+      "jesse3": 1316.9949992266484
+     },
+     "24": {
+      "legacy": 2008.9169907351024,
+      "jesse3": 1858.459001867799
+     },
+     "48": {
+      "legacy": 2367.6799924069783,
+      "jesse3": 2216.6769983730046
+     },
+     "96": {
+      "legacy": 3051.640991675551,
+      "jesse3": 2890.1869964281796
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 44.29100009368267,
+      "jesse3": 38.539999969652854
+     },
+     "telecom": {
+      "legacy": 1843.3769991018344,
+      "jesse3": 1773.2559987964341
+     },
+     "hospital": {
+      "legacy": 48.61199986934662,
+      "jesse3": 47.35799987614155
+     },
+     "subway": {
+      "legacy": 302.0130009057466,
+      "jesse3": 282.49699950113427
+     },
+     "water": {
+      "legacy": 102.19400000572205,
+      "jesse3": 94.57900013029575
+     },
+     "fuel": {
+      "legacy": 711.1539916992188,
+      "jesse3": 653.956998154521
+     }
+    },
+    "flood_seeds": {
+     "legacy": 361.54600003093947,
+     "jesse3": 353.04400012397673
+    },
+    "site_mean_abs_change_96_points": 6.37133676793245,
+    "site_mean_abs_change_points_per_horizon": [
+     3.0790241744153737,
+     4.30666004352632,
+     4.654421321896002,
+     6.37133676793245
+    ],
+    "sites_up_10pts_96": 331,
+    "sites_down_10pts_96": 1283,
+    "joined_power_mean_change_96_points": -4.7289257223548535,
+    "split_half_legacy_96_points": 0.961868112599362,
+    "split_half_jesse3_96_points": 1.175830588386669
+   }
+  },
+  {
+   "storm": "syn2_t175w10_wl3p557",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 9.923999959602952,
+   "his_state_mean_nodes": 3.1169999999999995,
+   "t3_min_margin": -7.033348070617507e-09,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1526.1609938528854,
+      "jesse3": 1452.4619951711502
+     },
+     "24": {
+      "legacy": 2300.5399858563906,
+      "jesse3": 2177.2130001857877
+     },
+     "48": {
+      "legacy": 2612.61799367622,
+      "jesse3": 2528.5029978734674
+     },
+     "96": {
+      "legacy": 3341.5159928213106,
+      "jesse3": 3300.096993138315
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 48.34500012721401,
+      "jesse3": 44.082000153139234
+     },
+     "telecom": {
+      "legacy": 2003.4669995327713,
+      "jesse3": 2000.0369964571437
+     },
+     "hospital": {
+      "legacy": 50.159000009298325,
+      "jesse3": 49.63999995589256
+     },
+     "subway": {
+      "legacy": 319.6610007417621,
+      "jesse3": 303.55600045609754
+     },
+     "water": {
+      "legacy": 111.27499985694885,
+      "jesse3": 108.20699985325336
+     },
+     "fuel": {
+      "legacy": 808.608992553316,
+      "jesse3": 794.5749962627888
+     }
+    },
+    "flood_seeds": {
+     "legacy": 401.6520006278297,
+     "jesse3": 391.72800066822674
+    },
+    "site_mean_abs_change_96_points": 4.605568869951831,
+    "site_mean_abs_change_points_per_horizon": [
+     3.796934647798895,
+     3.9745624030176763,
+     3.8243138353824446,
+     4.605568869951831
+    ],
+    "sites_up_10pts_96": 341,
+    "sites_down_10pts_96": 188,
+    "joined_power_mean_change_96_points": -3.5462809735254868,
+    "split_half_legacy_96_points": 0.5882206159516633,
+    "split_half_jesse3_96_points": 0.9327238188297827
+   }
+  },
+  {
+   "storm": "syn2_t431w19_wl3p632",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 10.686999917030334,
+   "his_state_mean_nodes": 3.239,
+   "t3_min_margin": -4.291534433376043e-09,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1682.055000623921,
+      "jesse3": 1625.335005002562
+     },
+     "24": {
+      "legacy": 2533.369998072274,
+      "jesse3": 2439.273997921031
+     },
+     "48": {
+      "legacy": 2862.4239931066986,
+      "jesse3": 2808.1609990193974
+     },
+     "96": {
+      "legacy": 3493.9489941248903,
+      "jesse3": 3492.692998847575
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 52.37599993951153,
+      "jesse3": 48.82600003271364
+     },
+     "telecom": {
+      "legacy": 2073.7390024263877,
+      "jesse3": 2089.728003136697
+     },
+     "hospital": {
+      "legacy": 51.31200021505356,
+      "jesse3": 51.143000200390816
+     },
+     "subway": {
+      "legacy": 347.9109994000755,
+      "jesse3": 333.66900051478297
+     },
+     "water": {
+      "legacy": 114.84299999475479,
+      "jesse3": 113.2609998062253
+     },
+     "fuel": {
+      "legacy": 853.7679921491072,
+      "jesse3": 856.065995156765
+     }
+    },
+    "flood_seeds": {
+     "legacy": 418.45500027330127,
+     "jesse3": 407.76800035627093
+    },
+    "site_mean_abs_change_96_points": 3.963761744404798,
+    "site_mean_abs_change_points_per_horizon": [
+     3.4031455703652154,
+     3.3824427471986565,
+     3.3081206174007143,
+     3.963761744404798
+    ],
+    "sites_up_10pts_96": 331,
+    "sites_down_10pts_96": 180,
+    "joined_power_mean_change_96_points": -2.96694207137974,
+    "split_half_legacy_96_points": 0.2815278953935546,
+    "split_half_jesse3_96_points": 0.4160164151734715
+   }
+  },
+  {
+   "storm": "syn2_t397w4_wl3p687",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 11.338000021874905,
+   "his_state_mean_nodes": 3.345,
+   "t3_min_margin": -5.245208739568241e-09,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1393.688996635261,
+      "jesse3": 1305.6570059217047
+     },
+     "24": {
+      "legacy": 2138.332997474703,
+      "jesse3": 2095.1770052767824
+     },
+     "48": {
+      "legacy": 2435.0130096945213,
+      "jesse3": 2378.398009486962
+     },
+     "96": {
+      "legacy": 3327.87100698601,
+      "jesse3": 3388.2110126113985
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 46.48199985397514,
+      "jesse3": 40.60800002794713
+     },
+     "telecom": {
+      "legacy": 2017.1400017966516,
+      "jesse3": 2078.863002453232
+     },
+     "hospital": {
+      "legacy": 50.09200009703636,
+      "jesse3": 50.03300021588802
+     },
+     "subway": {
+      "legacy": 286.17899869487155,
+      "jesse3": 261.6360006881878
+     },
+     "water": {
+      "legacy": 111.25999999046326,
+      "jesse3": 112.19900017231703
+     },
+     "fuel": {
+      "legacy": 816.718006553012,
+      "jesse3": 844.8720090538263
+     }
+    },
+    "flood_seeds": {
+     "legacy": 432.9670007394161,
+     "jesse3": 421.6290007175412
+    },
+    "site_mean_abs_change_96_points": 3.6688491610288976,
+    "site_mean_abs_change_points_per_horizon": [
+     4.2939493852771236,
+     3.128294070957737,
+     3.8250841685350165,
+     3.6688491610288976
+    ],
+    "sites_up_10pts_96": 350,
+    "sites_down_10pts_96": 201,
+    "joined_power_mean_change_96_points": -4.894214741546999,
+    "split_half_legacy_96_points": 0.7439897817127135,
+    "split_half_jesse3_96_points": 1.100272679613412
+   }
+  },
+  {
+   "storm": "syn2_t98w4_wl3p759",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 12.095999926328659,
+   "his_state_mean_nodes": 3.5199999999999996,
+   "t3_min_margin": -7.152557379708213e-09,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1699.261000437662,
+      "jesse3": 1625.2560028235894
+     },
+     "24": {
+      "legacy": 2414.1619940549135,
+      "jesse3": 2350.0640081634047
+     },
+     "48": {
+      "legacy": 2758.1660118557047,
+      "jesse3": 2694.0059969498543
+     },
+     "96": {
+      "legacy": 3421.5890089565655,
+      "jesse3": 3424.4889982660534
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 51.68000003974885,
+      "jesse3": 47.66599993384443
+     },
+     "telecom": {
+      "legacy": 2044.6069988595555,
+      "jesse3": 2072.945001533604
+     },
+     "hospital": {
+      "legacy": 51.147000044584274,
+      "jesse3": 51.08200018107891
+     },
+     "subway": {
+      "legacy": 328.1260005820077,
+      "jesse3": 316.50900049880147
+     },
+     "water": {
+      "legacy": 112.29099971055984,
+      "jesse3": 110.87500002235174
+     },
+     "fuel": {
+      "legacy": 833.7380097201094,
+      "jesse3": 825.4119960963726
+     }
+    },
+    "flood_seeds": {
+     "legacy": 450.0740007669665,
+     "jesse3": 437.97800084063783
+    },
+    "site_mean_abs_change_96_points": 4.4173970072348006,
+    "site_mean_abs_change_points_per_horizon": [
+     3.9116835246870605,
+     3.1753809042848156,
+     3.9850106206259213,
+     4.4173970072348006
+    ],
+    "sites_up_10pts_96": 859,
+    "sites_down_10pts_96": 183,
+    "joined_power_mean_change_96_points": -3.3603306663461217,
+    "split_half_legacy_96_points": 0.3386617481156698,
+    "split_half_jesse3_96_points": 0.9613545734548615
+   }
+  },
+  {
+   "storm": "syn2_t494w17_wl3p890",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 13.429000049829483,
+   "his_state_mean_nodes": 4.763,
+   "t3_min_margin": -1.907348640139972e-09,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1929.6480067390949,
+      "jesse3": 1833.5480077770771
+     },
+     "24": {
+      "legacy": 2665.6010118440026,
+      "jesse3": 2645.035016768379
+     },
+     "48": {
+      "legacy": 3008.0589954984607,
+      "jesse3": 3005.0060028797016
+     },
+     "96": {
+      "legacy": 3632.8609996925807,
+      "jesse3": 3706.852005968569
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 57.26100015640259,
+      "jesse3": 56.47500028833747
+     },
+     "telecom": {
+      "legacy": 2155.9670051211724,
+      "jesse3": 2227.283006203361
+     },
+     "hospital": {
+      "legacy": 52.68800005316734,
+      "jesse3": 52.84100005030632
+     },
+     "subway": {
+      "legacy": 356.72000141604804,
+      "jesse3": 339.10700085922144
+     },
+     "water": {
+      "legacy": 118.86500006914139,
+      "jesse3": 119.44100019335747
+     },
+     "fuel": {
+      "legacy": 891.3599928766489,
+      "jesse3": 911.7049983739853
+     }
+    },
+    "flood_seeds": {
+     "legacy": 482.547000646824,
+     "jesse3": 469.11800059699453
+    },
+    "site_mean_abs_change_96_points": 3.3735675385101223,
+    "site_mean_abs_change_points_per_horizon": [
+     3.803498677937698,
+     2.7500241003281736,
+     2.8746749143369668,
+     3.3735675385101223
+    ],
+    "sites_up_10pts_96": 900,
+    "sites_down_10pts_96": 93,
+    "joined_power_mean_change_96_points": -0.65289245733668,
+    "split_half_legacy_96_points": 0.3132400589537272,
+    "split_half_jesse3_96_points": 0.5147166578670092
+   }
+  },
+  {
+   "storm": "syn2_t445w4_wl3p963",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 14.047000080347061,
+   "his_state_mean_nodes": 5.223999999999999,
+   "t3_min_margin": -5.12599945823311e-09,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1693.9339988864958,
+      "jesse3": 1670.4870041118702
+     },
+     "24": {
+      "legacy": 2287.547014083131,
+      "jesse3": 2270.2310010120273
+     },
+     "48": {
+      "legacy": 2672.264013464912,
+      "jesse3": 2574.8140091119567
+     },
+     "96": {
+      "legacy": 3186.6920172355603,
+      "jesse3": 3136.6440107328817
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 55.55500012636185,
+      "jesse3": 51.48800010792911
+     },
+     "telecom": {
+      "legacy": 1906.1110077209305,
+      "jesse3": 1929.4900052612647
+     },
+     "hospital": {
+      "legacy": 50.536999970674515,
+      "jesse3": 50.49700003862381
+     },
+     "subway": {
+      "legacy": 332.42299975501373,
+      "jesse3": 313.55699953250587
+     },
+     "water": {
+      "legacy": 103.97399988374673,
+      "jesse3": 101.27700005471706
+     },
+     "fuel": {
+      "legacy": 738.092009778833,
+      "jesse3": 690.3350057378411
+     }
+    },
+    "flood_seeds": {
+     "legacy": 500.40900089533534,
+     "jesse3": 486.3620008149883
+    },
+    "site_mean_abs_change_96_points": 5.484962232827619,
+    "site_mean_abs_change_points_per_horizon": [
+     3.7824267059557264,
+     3.3672923399843193,
+     4.649622818934737,
+     5.484962232827619
+    ],
+    "sites_up_10pts_96": 905,
+    "sites_down_10pts_96": 652,
+    "joined_power_mean_change_96_points": -3.418181830832411,
+    "split_half_legacy_96_points": 0.6038837709235898,
+    "split_half_jesse3_96_points": 0.9220348432904628
+   }
+  },
+  {
+   "storm": "syn2_t574w1_wl4p027",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 14.569999873638153,
+   "his_state_mean_nodes": 5.382,
+   "t3_min_margin": -3.337860113306057e-09,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1870.4580062853638,
+      "jesse3": 1818.1960030061891
+     },
+     "24": {
+      "legacy": 2579.807007443509,
+      "jesse3": 2582.5340131049743
+     },
+     "48": {
+      "legacy": 2901.2719876113115,
+      "jesse3": 2917.7290051697055
+     },
+     "96": {
+      "legacy": 3629.5839887638576,
+      "jesse3": 3732.519006897346
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 57.955000032670796,
+      "jesse3": 57.52799998037517
+     },
+     "telecom": {
+      "legacy": 2171.1180006847717,
+      "jesse3": 2253.9030037584016
+     },
+     "hospital": {
+      "legacy": 52.59700000286102,
+      "jesse3": 52.91999992728233
+     },
+     "subway": {
+      "legacy": 333.9109996361658,
+      "jesse3": 320.75199930369854
+     },
+     "water": {
+      "legacy": 119.38100006990135,
+      "jesse3": 120.8180002272129
+     },
+     "fuel": {
+      "legacy": 894.621988337487,
+      "jesse3": 926.5980037003756
+     }
+    },
+    "flood_seeds": {
+     "legacy": 513.4470007157652,
+     "jesse3": 498.877000842127
+    },
+    "site_mean_abs_change_96_points": 3.061771426315725,
+    "site_mean_abs_change_points_per_horizon": [
+     3.727427333300938,
+     2.7662493559984602,
+     2.8436041983798663,
+     3.061771426315725
+    ],
+    "sites_up_10pts_96": 906,
+    "sites_down_10pts_96": 86,
+    "joined_power_mean_change_96_points": -0.37024797225170886,
+    "split_half_legacy_96_points": 0.2909965157602117,
+    "split_half_jesse3_96_points": 0.6430747441763915
+   }
+  },
+  {
+   "storm": "syn2_t162w13_wl4p105",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 15.06499981880188,
+   "his_state_mean_nodes": 5.521000000000001,
+   "t3_min_margin": -4.410743714711174e-09,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1730.0620036507025,
+      "jesse3": 1726.3240000340156
+     },
+     "24": {
+      "legacy": 2271.105000421172,
+      "jesse3": 2349.6910005720565
+     },
+     "48": {
+      "legacy": 2673.589013148565,
+      "jesse3": 2670.2319900626317
+     },
+     "96": {
+      "legacy": 3120.057016550214,
+      "jesse3": 3255.9319926139433
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 58.97400010516867,
+      "jesse3": 57.06100006937049
+     },
+     "telecom": {
+      "legacy": 1868.1720046735136,
+      "jesse3": 1997.1090012169443
+     },
+     "hospital": {
+      "legacy": 50.38400000333786,
+      "jesse3": 51.04899996519089
+     },
+     "subway": {
+      "legacy": 328.9429998632986,
+      "jesse3": 316.64600004814565
+     },
+     "water": {
+      "legacy": 102.66999991238117,
+      "jesse3": 105.46400032937527
+     },
+     "fuel": {
+      "legacy": 710.9140119925141,
+      "jesse3": 728.6029909849167
+     }
+    },
+    "flood_seeds": {
+     "legacy": 533.5539998568129,
+     "jesse3": 518.489000038011
+    },
+    "site_mean_abs_change_96_points": 4.716658928786029,
+    "site_mean_abs_change_points_per_horizon": [
+     3.787096726127887,
+     4.342096037175112,
+     3.5152787560551624,
+     4.716658928786029
+    ],
+    "sites_up_10pts_96": 1103,
+    "sites_down_10pts_96": 177,
+    "joined_power_mean_change_96_points": -1.6735537456779563,
+    "split_half_legacy_96_points": 0.7527841493130732,
+    "split_half_jesse3_96_points": 1.2222114599434963
+   }
+  },
+  {
+   "storm": "syn2_t13w19_wl4p230",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 15.708000013488345,
+   "his_state_mean_nodes": 6.722999999999999,
+   "t3_min_margin": -7.271766661043344e-09,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1855.897002694779,
+      "jesse3": 1857.650005608215
+     },
+     "24": {
+      "legacy": 2567.3470061295666,
+      "jesse3": 2611.668013648945
+     },
+     "48": {
+      "legacy": 2897.4210075795418,
+      "jesse3": 2942.382009243942
+     },
+     "96": {
+      "legacy": 3625.256007023854,
+      "jesse3": 3763.298007708043
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 61.14499989640899,
+      "jesse3": 61.99599986313842
+     },
+     "telecom": {
+      "legacy": 2168.854000232648,
+      "jesse3": 2274.508000844042
+     },
+     "hospital": {
+      "legacy": 52.43900004029274,
+      "jesse3": 52.97399988770485
+     },
+     "subway": {
+      "legacy": 327.18499944731593,
+      "jesse3": 320.9570000296226
+     },
+     "water": {
+      "legacy": 119.17600005865097,
+      "jesse3": 121.41999991238117
+     },
+     "fuel": {
+      "legacy": 896.4570073485374,
+      "jesse3": 931.443007171154
+     }
+    },
+    "flood_seeds": {
+     "legacy": 560.3940002646996,
+     "jesse3": 544.6860002512112
+    },
+    "site_mean_abs_change_96_points": 3.4417267939490745,
+    "site_mean_abs_change_points_per_horizon": [
+     3.9918311207286643,
+     3.257245964602266,
+     3.0150055317045252,
+     3.4417267939490745
+    ],
+    "sites_up_10pts_96": 929,
+    "sites_down_10pts_96": 53,
+    "joined_power_mean_change_96_points": 0.634710719878208,
+    "split_half_legacy_96_points": 0.28034018079777595,
+    "split_half_jesse3_96_points": 0.9704381774725636
+   }
+  },
+  {
+   "storm": "syn2_t874w0_wl4p297",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 15.983000011183321,
+   "his_state_mean_nodes": 7.014,
+   "t3_min_margin": -7.390975942378475e-09,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 2058.964998222189,
+      "jesse3": 1977.9890009572264
+     },
+     "24": {
+      "legacy": 2677.1569911822444,
+      "jesse3": 2720.005997443106
+     },
+     "48": {
+      "legacy": 3020.099003608222,
+      "jesse3": 3069.151009185356
+     },
+     "96": {
+      "legacy": 3647.662004060694,
+      "jesse3": 3794.524009243003
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 62.14899997226894,
+      "jesse3": 63.57799997378606
+     },
+     "telecom": {
+      "legacy": 2170.0450012326473,
+      "jesse3": 2281.006001443602
+     },
+     "hospital": {
+      "legacy": 52.88100001215935,
+      "jesse3": 53.29700005054474
+     },
+     "subway": {
+      "legacy": 348.6689989566803,
+      "jesse3": 342.59200001251884
+     },
+     "water": {
+      "legacy": 118.7940002977848,
+      "jesse3": 121.13900019228458
+     },
+     "fuel": {
+      "legacy": 895.1240035891533,
+      "jesse3": 932.9120075702667
+     }
+    },
+    "flood_seeds": {
+     "legacy": 575.5400010544108,
+     "jesse3": 559.5570010432275
+    },
+    "site_mean_abs_change_96_points": 3.336896084487717,
+    "site_mean_abs_change_points_per_horizon": [
+     4.0127427491442065,
+     2.922372049755545,
+     2.403113404364368,
+     3.336896084487717
+    ],
+    "sites_up_10pts_96": 913,
+    "sites_down_10pts_96": 61,
+    "joined_power_mean_change_96_points": 1.1760330631028213,
+    "split_half_legacy_96_points": 0.3003691742129419,
+    "split_half_jesse3_96_points": 0.8975766793670933
+   }
+  },
+  {
+   "storm": "syn2_t433w18_wl4p363",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 16.28300004079938,
+   "his_state_mean_nodes": 7.183999999999999,
+   "t3_min_margin": -6.0796737644253085e-09,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1822.5700005815597,
+      "jesse3": 1841.144002179266
+     },
+     "24": {
+      "legacy": 2277.5220005147858,
+      "jesse3": 2393.163003129419
+     },
+     "48": {
+      "legacy": 2703.525009471923,
+      "jesse3": 2807.2820055703633
+     },
+     "96": {
+      "legacy": 3090.4590097690234,
+      "jesse3": 3379.3410073556006
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 60.749999862513505,
+      "jesse3": 62.591000010375865
+     },
+     "telecom": {
+      "legacy": 1853.0500013156561,
+      "jesse3": 2043.4840024156729
+     },
+     "hospital": {
+      "legacy": 50.37300004065037,
+      "jesse3": 51.465000078082085
+     },
+     "subway": {
+      "legacy": 326.80399925855454,
+      "jesse3": 327.2080005055759
+     },
+     "water": {
+      "legacy": 101.092000156641,
+      "jesse3": 107.93000020086765
+     },
+     "fuel": {
+      "legacy": 698.3900091350079,
+      "jesse3": 786.6630041450262
+     }
+    },
+    "flood_seeds": {
+     "legacy": 590.9670012691058,
+     "jesse3": 574.6840012283064
+    },
+    "site_mean_abs_change_96_points": 5.712598195763075,
+    "site_mean_abs_change_points_per_horizon": [
+     4.382538926074572,
+     4.954758473497322,
+     4.0409724629176065,
+     5.712598195763075
+    ],
+    "sites_up_10pts_96": 1946,
+    "sites_down_10pts_96": 79,
+    "joined_power_mean_change_96_points": 1.4123968179684039,
+    "split_half_legacy_96_points": 0.2733108353237734,
+    "split_half_jesse3_96_points": 1.1158723732696607
+   }
+  },
+  {
+   "storm": "syn2_t459w5_wl4p437",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 16.651999852620065,
+   "his_state_mean_nodes": 7.5729999999999995,
+   "t3_min_margin": -6.318092354851146e-09,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 2106.701999253477,
+      "jesse3": 2082.680997782387
+     },
+     "24": {
+      "legacy": 2844.0530117090093,
+      "jesse3": 2894.1639892508974
+     },
+     "48": {
+      "legacy": 3115.759996956447,
+      "jesse3": 3191.64499357983
+     },
+     "96": {
+      "legacy": 3717.3229971657274,
+      "jesse3": 3877.8639937607804
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 65.22599986381829,
+      "jesse3": 66.68699985940475
+     },
+     "telecom": {
+      "legacy": 2220.1089999460382,
+      "jesse3": 2339.8999984596157
+     },
+     "hospital": {
+      "legacy": 53.046999990940094,
+      "jesse3": 53.62700003385544
+     },
+     "subway": {
+      "legacy": 360.1550004510209,
+      "jesse3": 351.68099959834944
+     },
+     "water": {
+      "legacy": 120.64299988746643,
+      "jesse3": 123.16499990224838
+     },
+     "fuel": {
+      "legacy": 898.1429970264435,
+      "jesse3": 942.8039959073067
+     }
+    },
+    "flood_seeds": {
+     "legacy": 606.665000702953,
+     "jesse3": 590.0130008503329
+    },
+    "site_mean_abs_change_96_points": 3.343428034844157,
+    "site_mean_abs_change_points_per_horizon": [
+     4.263472916890423,
+     2.4464287911672544,
+     2.4459477108209704,
+     3.343428034844157
+    ],
+    "sites_up_10pts_96": 907,
+    "sites_down_10pts_96": 67,
+    "joined_power_mean_change_96_points": 1.1247933433344972,
+    "split_half_legacy_96_points": 0.24403793542388644,
+    "split_half_jesse3_96_points": 0.6310384235733588
+   }
+  },
+  {
+   "storm": "syn2_t117w7_wl4p508",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 17.014999877661467,
+   "his_state_mean_nodes": 7.743999999999999,
+   "t3_min_margin": -1.358985901589449e-08,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1854.863001314341,
+      "jesse3": 1861.5690034361323
+     },
+     "24": {
+      "legacy": 2278.567999442341,
+      "jesse3": 2314.6159991681343
+     },
+     "48": {
+      "legacy": 2683.1719938104507,
+      "jesse3": 2749.265996243572
+     },
+     "96": {
+      "legacy": 3158.6169939289102,
+      "jesse3": 3341.711992926197
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 61.6080001371447,
+      "jesse3": 63.807999954675324
+     },
+     "telecom": {
+      "legacy": 1890.4939993690932,
+      "jesse3": 2023.8389989875723
+     },
+     "hospital": {
+      "legacy": 50.53299994766712,
+      "jesse3": 51.14099995791912
+     },
+     "subway": {
+      "legacy": 321.6360014032107,
+      "jesse3": 314.95599862083327
+     },
+     "water": {
+      "legacy": 105.3440001308918,
+      "jesse3": 108.05800022184849
+     },
+     "fuel": {
+      "legacy": 729.0019929409027,
+      "jesse3": 779.9099951833487
+     }
+    },
+    "flood_seeds": {
+     "legacy": 619.3390003789682,
+     "jesse3": 602.3240005013067
+    },
+    "site_mean_abs_change_96_points": 3.756588084153969,
+    "site_mean_abs_change_points_per_horizon": [
+     4.449975942898989,
+     3.6880115733762637,
+     3.3252768612360186,
+     3.756588084153969
+    ],
+    "sites_up_10pts_96": 932,
+    "sites_down_10pts_96": 48,
+    "joined_power_mean_change_96_points": 1.7272725736930166,
+    "split_half_legacy_96_points": 0.6450010140188357,
+    "split_half_jesse3_96_points": 1.3703097751970346
+   }
+  },
+  {
+   "storm": "syn2_t66w12_wl4p572",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 17.3719998402521,
+   "his_state_mean_nodes": 8.52,
+   "t3_min_margin": -1.2874603272372553e-08,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 2108.0290006586583,
+      "jesse3": 2105.766000055941
+     },
+     "24": {
+      "legacy": 2790.463991731289,
+      "jesse3": 2825.500992807327
+     },
+     "48": {
+      "legacy": 3083.0999965462834,
+      "jesse3": 3153.4809955022065
+     },
+     "96": {
+      "legacy": 3700.733996730414,
+      "jesse3": 3851.2219951986335
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 65.30700018024072,
+      "jesse3": 67.04000013519544
+     },
+     "telecom": {
+      "legacy": 2209.9480006574886,
+      "jesse3": 2319.616999986116
+     },
+     "hospital": {
+      "legacy": 52.723999828100204,
+      "jesse3": 53.36199989914894
+     },
+     "subway": {
+      "legacy": 353.9409996899776,
+      "jesse3": 345.410999265383
+     },
+     "water": {
+      "legacy": 120.26399999856949,
+      "jesse3": 122.5929998755455
+     },
+     "fuel": {
+      "legacy": 898.5499963760376,
+      "jesse3": 943.1989960372448
+     }
+    },
+    "flood_seeds": {
+     "legacy": 629.6420005294494,
+     "jesse3": 612.2700006891973
+    },
+    "site_mean_abs_change_96_points": 3.3508264295611982,
+    "site_mean_abs_change_points_per_horizon": [
+     4.3089873117627615,
+     2.4209757612612655,
+     2.5868560331174093,
+     3.3508264295611982
+    ],
+    "sites_up_10pts_96": 897,
+    "sites_down_10pts_96": 87,
+    "joined_power_mean_change_96_points": 1.3338842693800952,
+    "split_half_legacy_96_points": 0.2755256220318713,
+    "split_half_jesse3_96_points": 0.5624779657081255
+   }
+  },
+  {
+   "storm": "syn2_t165c31_wl2p137",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 0.07899999804794788,
+   "his_state_mean_nodes": 0.0,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 247.26999882073142,
+      "jesse3": 245.9769987447653
+     },
+     "24": {
+      "legacy": 304.0939982510172,
+      "jesse3": 302.39699815027416
+     },
+     "48": {
+      "legacy": 336.5779996009078,
+      "jesse3": 334.0910003539175
+     },
+     "96": {
+      "legacy": 352.7369990986772,
+      "jesse3": 349.38199989835266
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 7.401000048383139,
+      "jesse3": 7.152000053669326
+     },
+     "telecom": {
+      "legacy": 186.2889995627338,
+      "jesse3": 185.03400016424712
+     },
+     "hospital": {
+      "legacy": 14.649000041885301,
+      "jesse3": 14.649000041885301
+     },
+     "subway": {
+      "legacy": 59.148999359458685,
+      "jesse3": 58.374999515130185
+     },
+     "water": {
+      "legacy": 17.84700009226799,
+      "jesse3": 17.535000070929527
+     },
+     "fuel": {
+      "legacy": 67.40199999394827,
+      "jesse3": 66.6370000524912
+     }
+    },
+    "flood_seeds": {
+     "legacy": 87.41300006059464,
+     "jesse3": 87.33400006254669
+    },
+    "site_mean_abs_change_96_points": 0.05634728117351668,
+    "site_mean_abs_change_points_per_horizon": [
+     0.02325468998126742,
+     0.029770502237095778,
+     0.04241693366373944,
+     0.05634728117351668
+    ],
+    "sites_up_10pts_96": 0,
+    "sites_down_10pts_96": 0,
+    "joined_power_mean_change_96_points": -0.20578511959819262,
+    "split_half_legacy_96_points": 0.1904991074873108,
+    "split_half_jesse3_96_points": 0.1944470825174483
+   }
+  },
+  {
+   "storm": "syn2_t326c15_wl2p477",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 1.1160000374075025,
+   "his_state_mean_nodes": 0.0,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 413.33000037586316,
+      "jesse3": 383.6230008730199
+     },
+     "24": {
+      "legacy": 655.5460041118786,
+      "jesse3": 635.3560050955275
+     },
+     "48": {
+      "legacy": 780.5980032732477,
+      "jesse3": 760.5970050129108
+     },
+     "96": {
+      "legacy": 1309.2780069691362,
+      "jesse3": 1292.6120078164386
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 11.175999894505367,
+      "jesse3": 10.272000011755154
+     },
+     "telecom": {
+      "legacy": 852.7350032691611,
+      "jesse3": 847.7380035611568
+     },
+     "hospital": {
+      "legacy": 24.35500004887581,
+      "jesse3": 24.29600004851818
+     },
+     "subway": {
+      "legacy": 118.72799971303903,
+      "jesse3": 109.74300019699149
+     },
+     "water": {
+      "legacy": 48.549000561237335,
+      "jesse3": 48.28600050508976
+     },
+     "fuel": {
+      "legacy": 253.73500348231755,
+      "jesse3": 252.27700349292718
+     }
+    },
+    "flood_seeds": {
+     "legacy": 147.16199969837908,
+     "jesse3": 146.04599966097157
+    },
+    "site_mean_abs_change_96_points": 0.31115390350490624,
+    "site_mean_abs_change_points_per_horizon": [
+     0.51194028912061,
+     0.35869039995060725,
+     0.3567484864933544,
+     0.31115390350490624
+    ],
+    "sites_up_10pts_96": 3,
+    "sites_down_10pts_96": 50,
+    "joined_power_mean_change_96_points": -0.7471073411158786,
+    "split_half_legacy_96_points": 0.2707107888090452,
+    "split_half_jesse3_96_points": 0.27019720814289305
+   }
+  },
+  {
+   "storm": "syn2_t551w16_wl2p807",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 3.1949999798089266,
+   "his_state_mean_nodes": 0.068,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1007.1379966617096,
+      "jesse3": 954.4689957700903
+     },
+     "24": {
+      "legacy": 1223.316995890811,
+      "jesse3": 1188.6199981173268
+     },
+     "48": {
+      "legacy": 1582.9339962521335,
+      "jesse3": 1554.5009986206423
+     },
+     "96": {
+      "legacy": 1952.801993991714,
+      "jesse3": 1949.0439965859987
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 30.698999994900078,
+      "jesse3": 29.069000081624836
+     },
+     "telecom": {
+      "legacy": 1208.2209981704364,
+      "jesse3": 1213.2699986721855
+     },
+     "hospital": {
+      "legacy": 37.241999946534634,
+      "jesse3": 36.814999990165234
+     },
+     "subway": {
+      "legacy": 242.57899901794735,
+      "jesse3": 230.30800026701763
+     },
+     "water": {
+      "legacy": 63.631000452674925,
+      "jesse3": 63.42300042603165
+     },
+     "fuel": {
+      "legacy": 370.4299964092206,
+      "jesse3": 376.15899714897387
+     }
+    },
+    "flood_seeds": {
+     "legacy": 211.71600042446516,
+     "jesse3": 208.52100044465624
+    },
+    "site_mean_abs_change_96_points": 0.9550312755221677,
+    "site_mean_abs_change_points_per_horizon": [
+     1.3152463640729952,
+     1.3656716040074628,
+     1.2108971094991368,
+     0.9550312755221677
+    ],
+    "sites_up_10pts_96": 15,
+    "sites_down_10pts_96": 66,
+    "joined_power_mean_change_96_points": -1.347107366343175,
+    "split_half_legacy_96_points": 0.35326577003870674,
+    "split_half_jesse3_96_points": 0.46226897643428566
+   }
+  },
+  {
+   "storm": "syn2_t595w12_wl3p142",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 6.071000097203068,
+   "his_state_mean_nodes": 0.157,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1206.9849944529124,
+      "jesse3": 1108.0519947181456
+     },
+     "24": {
+      "legacy": 1483.767993977759,
+      "jesse3": 1389.3519943013089
+     },
+     "48": {
+      "legacy": 1860.891995705082,
+      "jesse3": 1758.632995748776
+     },
+     "96": {
+      "legacy": 2277.723989112652,
+      "jesse3": 2194.9259879163
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 37.50899991183542,
+      "jesse3": 32.34099998243619
+     },
+     "telecom": {
+      "legacy": 1412.3899928525789,
+      "jesse3": 1375.4929911054205
+     },
+     "hospital": {
+      "legacy": 43.65999995917082,
+      "jesse3": 42.919000012334436
+     },
+     "subway": {
+      "legacy": 276.20000025234185,
+      "jesse3": 256.8130016409559
+     },
+     "water": {
+      "legacy": 74.75000002607703,
+      "jesse3": 71.64200012478977
+     },
+     "fuel": {
+      "legacy": 433.2149961106479,
+      "jesse3": 415.71799505036324
+     }
+    },
+    "flood_seeds": {
+     "legacy": 288.3330003238516,
+     "jesse3": 282.2620002266485
+    },
+    "site_mean_abs_change_96_points": 2.354646134874442,
+    "site_mean_abs_change_points_per_horizon": [
+     2.1165623448181092,
+     2.072701008006248,
+     2.299069171292219,
+     2.354646134874442
+    ],
+    "sites_up_10pts_96": 16,
+    "sites_down_10pts_96": 155,
+    "joined_power_mean_change_96_points": -4.2702478754973,
+    "split_half_legacy_96_points": 0.5748032936644,
+    "split_half_jesse3_96_points": 0.5455303003968465
+   }
+  },
+  {
+   "storm": "syn2_t194c43_wl3p498",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 9.344000015989877,
+   "his_state_mean_nodes": 2.956,
+   "t3_min_margin": -5.006790149142404e-09,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1541.2469995658612,
+      "jesse3": 1445.8309997598408
+     },
+     "24": {
+      "legacy": 2301.47899849189,
+      "jesse3": 2147.7409846718656
+     },
+     "48": {
+      "legacy": 2606.200003949343,
+      "jesse3": 2505.4260062102694
+     },
+     "96": {
+      "legacy": 3293.1370067010866,
+      "jesse3": 3205.6950053129112
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 47.770000269287266,
+      "jesse3": 43.859000188764185
+     },
+     "telecom": {
+      "legacy": 1974.735999954166,
+      "jesse3": 1941.7010019564768
+     },
+     "hospital": {
+      "legacy": 49.94100022315979,
+      "jesse3": 49.38000023365021
+     },
+     "subway": {
+      "legacy": 320.9650024699513,
+      "jesse3": 308.3559982585721
+     },
+     "water": {
+      "legacy": 109.50800025463104,
+      "jesse3": 104.70900022238493
+     },
+     "fuel": {
+      "legacy": 790.2170035298914,
+      "jesse3": 757.690004453063
+     }
+    },
+    "flood_seeds": {
+     "legacy": 386.6750005570939,
+     "jesse3": 377.331000541104
+    },
+    "site_mean_abs_change_96_points": 5.244198393803362,
+    "site_mean_abs_change_points_per_horizon": [
+     4.068528311415285,
+     4.419322978246157,
+     4.001636951351309,
+     5.244198393803362
+    ],
+    "sites_up_10pts_96": 340,
+    "sites_down_10pts_96": 1175,
+    "joined_power_mean_change_96_points": -3.2487604007979254,
+    "split_half_legacy_96_points": 1.0295297200112214,
+    "split_half_jesse3_96_points": 1.5684480967386945
+   }
+  },
+  {
+   "storm": "syn2_t502w24_wl3p827",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 12.80100005865097,
+   "his_state_mean_nodes": 4.525999999999999,
+   "t3_min_margin": -7.033348070617507e-09,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1489.4569983643014,
+      "jesse3": 1480.82900582219
+     },
+     "24": {
+      "legacy": 2120.4840145969065,
+      "jesse3": 2130.9780218311353
+     },
+     "48": {
+      "legacy": 2438.268003378529,
+      "jesse3": 2403.666011934867
+     },
+     "96": {
+      "legacy": 3214.672006947454,
+      "jesse3": 3252.511013333453
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 49.08000024338253,
+      "jesse3": 43.887000169372186
+     },
+     "telecom": {
+      "legacy": 1961.0460040173493,
+      "jesse3": 2009.1790049467236
+     },
+     "hospital": {
+      "legacy": 50.258000031113625,
+      "jesse3": 50.18199995160103
+     },
+     "subway": {
+      "legacy": 276.75800163368694,
+      "jesse3": 270.10699934419245
+     },
+     "water": {
+      "legacy": 106.89200001955032,
+      "jesse3": 106.34000011533499
+     },
+     "fuel": {
+      "legacy": 770.6380010023713,
+      "jesse3": 772.8160088062286
+     }
+    },
+    "flood_seeds": {
+     "legacy": 466.6200005580904,
+     "jesse3": 453.8190004994394
+    },
+    "site_mean_abs_change_96_points": 4.389584261610598,
+    "site_mean_abs_change_points_per_horizon": [
+     3.979136446368546,
+     3.3143637418929894,
+     4.242272461966144,
+     4.389584261610598
+    ],
+    "sites_up_10pts_96": 918,
+    "sites_down_10pts_96": 183,
+    "joined_power_mean_change_96_points": -4.343801722400014,
+    "split_half_legacy_96_points": 0.3940943723348379,
+    "split_half_jesse3_96_points": 0.6712568251009838
+   }
+  },
+  {
+   "storm": "syn2_t982w10_wl4p153",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 15.341000105952844,
+   "his_state_mean_nodes": 5.758,
+   "t3_min_margin": -5.006790149142404e-09,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1979.6770017574308,
+      "jesse3": 1932.6839967272244
+     },
+     "24": {
+      "legacy": 2664.8220070259413,
+      "jesse3": 2707.593987684697
+     },
+     "48": {
+      "legacy": 2951.754993328708,
+      "jesse3": 3010.0290079225088
+     },
+     "96": {
+      "legacy": 3652.4869951179717,
+      "jesse3": 3800.873010979267
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 60.983000149717554,
+      "jesse3": 61.51900019310415
+     },
+     "telecom": {
+      "legacy": 2186.4750010019634,
+      "jesse3": 2302.0890013810713
+     },
+     "hospital": {
+      "legacy": 52.64700001478195,
+      "jesse3": 53.139000073075294
+     },
+     "subway": {
+      "legacy": 337.48200023383833,
+      "jesse3": 325.7260016966611
+     },
+     "water": {
+      "legacy": 119.76700030267239,
+      "jesse3": 122.23200026154518
+     },
+     "fuel": {
+      "legacy": 895.132993414998,
+      "jesse3": 936.1680073738098
+     }
+    },
+    "flood_seeds": {
+     "legacy": 542.9140010213014,
+     "jesse3": 527.5730009153485
+    },
+    "site_mean_abs_change_96_points": 3.163665778892507,
+    "site_mean_abs_change_points_per_horizon": [
+     4.064050644094415,
+     2.608987012499687,
+     2.460215281338053,
+     3.163665778892507
+    ],
+    "sites_up_10pts_96": 911,
+    "sites_down_10pts_96": 55,
+    "joined_power_mean_change_96_points": 0.39256202799752965,
+    "split_half_legacy_96_points": 0.2611780582350677,
+    "split_half_jesse3_96_points": 0.559942222211843
+   }
+  },
+  {
+   "storm": "geoclaw_2050",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 11.049999980139546,
+   "his_state_mean_nodes": 3.251,
+   "t3_min_margin": -3.5762786898541066e-09,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1400.4410040652147,
+      "jesse3": 1300.1000039931387
+     },
+     "24": {
+      "legacy": 2267.667006613454,
+      "jesse3": 1728.031000477611
+     },
+     "48": {
+      "legacy": 2582.827010974055,
+      "jesse3": 2275.4669973899145
+     },
+     "96": {
+      "legacy": 3451.2300157498103,
+      "jesse3": 2802.049003227963
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 42.29300010227598,
+      "jesse3": 41.14300013775937
+     },
+     "telecom": {
+      "legacy": 2052.7140056911157,
+      "jesse3": 1671.5100051184418
+     },
+     "hospital": {
+      "legacy": 48.936000138521194,
+      "jesse3": 44.60900001972914
+     },
+     "subway": {
+      "legacy": 311.68099986517336,
+      "jesse3": 305.0299991746433
+     },
+     "water": {
+      "legacy": 116.87000012397766,
+      "jesse3": 91.2259999960661
+     },
+     "fuel": {
+      "legacy": 878.7360098287463,
+      "jesse3": 648.5309987813234
+     }
+    },
+    "flood_seeds": {
+     "legacy": 295.51600043545477,
+     "jesse3": 284.4660004553152
+    },
+    "site_mean_abs_change_96_points": 14.100706361552476,
+    "site_mean_abs_change_points_per_horizon": [
+     3.3047183602140318,
+     10.644872487232176,
+     7.241759168778092,
+     14.100706361552476
+    ],
+    "sites_up_10pts_96": 335,
+    "sites_down_10pts_96": 1294,
+    "joined_power_mean_change_96_points": -0.7958677352967956,
+    "split_half_legacy_96_points": 0.4737601059848716,
+    "split_half_jesse3_96_points": 0.6609848923878058
+   }
+  },
+  {
+   "storm": "syn_ts_914_6_1p2955",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 0.12199999950826168,
+   "his_state_mean_nodes": 0.0,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 209.99599999387283,
+      "jesse3": 207.7029996732017
+     },
+     "24": {
+      "legacy": 277.31699998443946,
+      "jesse3": 275.10099926474504
+     },
+     "48": {
+      "legacy": 300.1839996651979,
+      "jesse3": 296.89899890706874
+     },
+     "96": {
+      "legacy": 322.0309995703865,
+      "jesse3": 317.5479986782884
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 5.120999942184426,
+      "jesse3": 4.795999958761968
+     },
+     "telecom": {
+      "legacy": 187.85699935106095,
+      "jesse3": 186.18999809061643
+     },
+     "hospital": {
+      "legacy": 14.948000138509087,
+      "jesse3": 14.948000138509087
+     },
+     "subway": {
+      "legacy": 63.21500021161046,
+      "jesse3": 62.14800044381991
+     },
+     "water": {
+      "legacy": 18.81500007142313,
+      "jesse3": 18.422000064747408
+     },
+     "fuel": {
+      "legacy": 32.074999855598435,
+      "jesse3": 31.043999981833622
+     }
+    },
+    "flood_seeds": {
+     "legacy": 91.34399994940031,
+     "jesse3": 91.22199994989205
+    },
+    "site_mean_abs_change_96_points": 0.07531697649571192,
+    "site_mean_abs_change_points_per_horizon": [
+     0.04017012091190618,
+     0.03893437061537744,
+     0.056090525942527995,
+     0.07531697649571192
+    ],
+    "sites_up_10pts_96": 0,
+    "sites_down_10pts_96": 0,
+    "joined_power_mean_change_96_points": -0.26859502762186627,
+    "split_half_legacy_96_points": 0.13606158062598042,
+    "split_half_jesse3_96_points": 0.1406515565355712
+   }
+  },
+  {
+   "storm": "syn_ts_258_9_3p0022",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 8.186000003479421,
+   "his_state_mean_nodes": 2.218,
+   "t3_min_margin": -3.159046177425573e-09,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1440.0109984616283,
+      "jesse3": 1338.2589964269428
+     },
+     "24": {
+      "legacy": 2055.8959988938877,
+      "jesse3": 1873.9580012712395
+     },
+     "48": {
+      "legacy": 2401.1230094204657,
+      "jesse3": 2241.603003609809
+     },
+     "96": {
+      "legacy": 3024.5770064386306,
+      "jesse3": 2836.3800025215605
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 44.606000110157765,
+      "jesse3": 39.42200002714526
+     },
+     "telecom": {
+      "legacy": 1818.791999619687,
+      "jesse3": 1733.4670003977371
+     },
+     "hospital": {
+      "legacy": 48.450000032782555,
+      "jesse3": 47.06900002807379
+     },
+     "subway": {
+      "legacy": 307.4399997573346,
+      "jesse3": 288.56700020923745
+     },
+     "water": {
+      "legacy": 100.94799998402596,
+      "jesse3": 92.3870000243187
+     },
+     "fuel": {
+      "legacy": 704.3410069346428,
+      "jesse3": 635.4680018350482
+     }
+    },
+    "flood_seeds": {
+     "legacy": 352.51400013442617,
+     "jesse3": 344.32800013094675
+    },
+    "site_mean_abs_change_96_points": 6.659043552302412,
+    "site_mean_abs_change_points_per_horizon": [
+     3.1806130516668656,
+     4.714812968661487,
+     4.696068137615774,
+     6.659043552302412
+    ],
+    "sites_up_10pts_96": 330,
+    "sites_down_10pts_96": 1284,
+    "joined_power_mean_change_96_points": -4.257024864931706,
+    "split_half_legacy_96_points": 0.8935644107348673,
+    "split_half_jesse3_96_points": 0.8677899517375116
+   }
+  },
+  {
+   "storm": "syn_ts_605_5_3p7563",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 16.763999935239553,
+   "his_state_mean_nodes": 7.654999999999999,
+   "t3_min_margin": -3.814697252524368e-09,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 2445.263001291547,
+      "jesse3": 2361.4629998784512
+     },
+     "24": {
+      "legacy": 3065.4899970374536,
+      "jesse3": 3099.428996097995
+     },
+     "48": {
+      "legacy": 3266.9539968004683,
+      "jesse3": 3331.0269974269904
+     },
+     "96": {
+      "legacy": 3756.0939990771003,
+      "jesse3": 3899.4889952052617
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 66.38300009793602,
+      "jesse3": 67.35499983560294
+     },
+     "telecom": {
+      "legacy": 2237.210000985069,
+      "jesse3": 2344.55999974499
+     },
+     "hospital": {
+      "legacy": 53.97400003671646,
+      "jesse3": 54.171999990940094
+     },
+     "subway": {
+      "legacy": 378.215000603348,
+      "jesse3": 366.2989987330511
+     },
+     "water": {
+      "legacy": 122.0819999575615,
+      "jesse3": 123.7660001218319
+     },
+     "fuel": {
+      "legacy": 898.2299973964691,
+      "jesse3": 943.3369967788458
+     }
+    },
+    "flood_seeds": {
+     "legacy": 611.536000926164,
+     "jesse3": 594.7720009909244
+    },
+    "site_mean_abs_change_96_points": 3.1615311023876367,
+    "site_mean_abs_change_points_per_horizon": [
+     3.9622531996671033,
+     2.054293037576341,
+     2.5613063640428115,
+     3.1615311023876367
+    ],
+    "sites_up_10pts_96": 896,
+    "sites_down_10pts_96": 53,
+    "joined_power_mean_change_96_points": 0.8628097278150645,
+    "split_half_legacy_96_points": 0.2829723011591993,
+    "split_half_jesse3_96_points": 0.6890388156809457
+   }
+  },
+  {
+   "storm": "syn_ts_808_27_3p7885",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 11.940999940037727,
+   "his_state_mean_nodes": 3.4549999999999996,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1994.4549970952794,
+      "jesse3": 1879.641998559935
+     },
+     "24": {
+      "legacy": 2667.095002134214,
+      "jesse3": 2666.874991059769
+     },
+     "48": {
+      "legacy": 2975.4289943019394,
+      "jesse3": 2998.1490056443727
+     },
+     "96": {
+      "legacy": 3614.608995900722,
+      "jesse3": 3710.5270065595396
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 53.39400022069458,
+      "jesse3": 53.02200024551712
+     },
+     "telecom": {
+      "legacy": 2143.0319994909223,
+      "jesse3": 2223.1790018051397
+     },
+     "hospital": {
+      "legacy": 52.85400003194809,
+      "jesse3": 52.90700018405914
+     },
+     "subway": {
+      "legacy": 352.85900013137143,
+      "jesse3": 339.0110017694533
+     },
+     "water": {
+      "legacy": 119.41900032758713,
+      "jesse3": 120.34500023722649
+     },
+     "fuel": {
+      "legacy": 893.0509956981987,
+      "jesse3": 922.0630023181438
+     }
+    },
+    "flood_seeds": {
+     "legacy": 443.8170008517336,
+     "jesse3": 431.8760009116959
+    },
+    "site_mean_abs_change_96_points": 2.783341198227552,
+    "site_mean_abs_change_points_per_horizon": [
+     3.619691845579777,
+     2.210624210313103,
+     2.3071094588360137,
+     2.783341198227552
+    ],
+    "sites_up_10pts_96": 794,
+    "sites_down_10pts_96": 53,
+    "joined_power_mean_change_96_points": -0.26942146085741475,
+    "split_half_legacy_96_points": 0.22664093839931623,
+    "split_half_jesse3_96_points": 0.4687205373869004
+   }
+  },
+  {
+   "storm": "syn2_t449w6_wl2p103",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 0.04899999964982271,
+   "his_state_mean_nodes": 0.0,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 263.5110033618985,
+      "jesse3": 262.52900320396293
+     },
+     "24": {
+      "legacy": 301.8650026024552,
+      "jesse3": 300.3350021999795
+     },
+     "48": {
+      "legacy": 339.99700438720174,
+      "jesse3": 337.8780035164673
+     },
+     "96": {
+      "legacy": 353.1200047651073,
+      "jesse3": 350.1380035295151
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 8.341000253218226,
+      "jesse3": 8.144000204163603
+     },
+     "telecom": {
+      "legacy": 176.47900088434108,
+      "jesse3": 175.3390001486987
+     },
+     "hospital": {
+      "legacy": 14.096999906003475,
+      "jesse3": 14.096999906003475
+     },
+     "subway": {
+      "legacy": 52.24800065380987,
+      "jesse3": 51.518000424606726
+     },
+     "water": {
+      "legacy": 16.755000143311918,
+      "jesse3": 16.515000104904175
+     },
+     "fuel": {
+      "legacy": 85.20000292442273,
+      "jesse3": 84.52500274113845
+     }
+    },
+    "flood_seeds": {
+     "legacy": 82.53999999188818,
+     "jesse3": 82.49099999223836
+    },
+    "site_mean_abs_change_96_points": 0.05052160672373236,
+    "site_mean_abs_change_points_per_horizon": [
+     0.018424011839102625,
+     0.027218752717690448,
+     0.0366714965510839,
+     0.05052160672373236
+    ],
+    "sites_up_10pts_96": 0,
+    "sites_down_10pts_96": 0,
+    "joined_power_mean_change_96_points": -0.16280995789638236,
+    "split_half_legacy_96_points": 0.20215064895138576,
+    "split_half_jesse3_96_points": 0.20054572221065692
+   }
+  },
+  {
+   "storm": "syn2_t580w24_wl2p439",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 0.9140000101178885,
+   "his_state_mean_nodes": 0.0,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 425.40700042794924,
+      "jesse3": 403.83400079153944
+     },
+     "24": {
+      "legacy": 648.7059933182318,
+      "jesse3": 627.2209956824081
+     },
+     "48": {
+      "legacy": 739.2129951429088,
+      "jesse3": 715.875995859853
+     },
+     "96": {
+      "legacy": 1224.6839937984478,
+      "jesse3": 1203.1379932974232
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 11.63300002552569,
+      "jesse3": 10.66599997272715
+     },
+     "telecom": {
+      "legacy": 793.7259988421574,
+      "jesse3": 785.3939983068267
+     },
+     "hospital": {
+      "legacy": 22.673999881371856,
+      "jesse3": 22.63499991595745
+     },
+     "subway": {
+      "legacy": 107.7429998459993,
+      "jesse3": 98.66199979453813
+     },
+     "water": {
+      "legacy": 46.11599980853498,
+      "jesse3": 45.04299980401993
+     },
+     "fuel": {
+      "legacy": 242.79199539485853,
+      "jesse3": 240.7379955033539
+     }
+    },
+    "flood_seeds": {
+     "legacy": 140.2839999499265,
+     "jesse3": 139.36999993980862
+    },
+    "site_mean_abs_change_96_points": 0.37374419457886127,
+    "site_mean_abs_change_points_per_horizon": [
+     0.36599261364779256,
+     0.36454819052727827,
+     0.3944631575798379,
+     0.37374419457886127
+    ],
+    "sites_up_10pts_96": 0,
+    "sites_down_10pts_96": 43,
+    "joined_power_mean_change_96_points": -0.7991735973541648,
+    "split_half_legacy_96_points": 0.6411810451251613,
+    "split_half_jesse3_96_points": 0.6468302581493361
+   }
+  },
+  {
+   "storm": "syn2_t934c34_wl2p777",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 2.969000037526712,
+   "his_state_mean_nodes": 0.068,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 882.9680024029221,
+      "jesse3": 817.2270015859976
+     },
+     "24": {
+      "legacy": 1014.447005853639,
+      "jesse3": 958.1460058373632
+     },
+     "48": {
+      "legacy": 1295.4260046299314,
+      "jesse3": 1244.1150052527664
+     },
+     "96": {
+      "legacy": 1854.6100060536992,
+      "jesse3": 1839.4470041433815
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 25.280999983660877,
+      "jesse3": 23.320999992080033
+     },
+     "telecom": {
+      "legacy": 1175.443002303713,
+      "jesse3": 1179.0990003732732
+     },
+     "hospital": {
+      "legacy": 34.11300006322563,
+      "jesse3": 33.64599990658462
+     },
+     "subway": {
+      "legacy": 193.93400034331717,
+      "jesse3": 172.57800057902932
+     },
+     "water": {
+      "legacy": 61.69400043319911,
+      "jesse3": 61.2990004895255
+     },
+     "fuel": {
+      "legacy": 364.1450029265834,
+      "jesse3": 369.50400280288886
+     }
+    },
+    "flood_seeds": {
+     "legacy": 205.3120003406657,
+     "jesse3": 202.34300030313898
+    },
+    "site_mean_abs_change_96_points": 1.170101101357622,
+    "site_mean_abs_change_points_per_horizon": [
+     1.5167870185170709,
+     1.552832612441681,
+     1.5363986607577607,
+     1.170101101357622
+    ],
+    "sites_up_10pts_96": 21,
+    "sites_down_10pts_96": 108,
+    "joined_power_mean_change_96_points": -1.6198347037858214,
+    "split_half_legacy_96_points": 0.4987318726355735,
+    "split_half_jesse3_96_points": 0.6112981603491787
+   }
+  },
+  {
+   "storm": "syn2_t270w17_wl3p116",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 5.830000057816505,
+   "his_state_mean_nodes": 0.153,
+   "t3_min_margin": 0.0,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1215.2519951129798,
+      "jesse3": 1115.4309943603585
+     },
+     "24": {
+      "legacy": 1485.780996851856,
+      "jesse3": 1399.119996614405
+     },
+     "48": {
+      "legacy": 1860.9959981304128,
+      "jesse3": 1770.109997735708
+     },
+     "96": {
+      "legacy": 2258.7499923664145,
+      "jesse3": 2189.0189937807154
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 36.84499987075105,
+      "jesse3": 32.291999698849395
+     },
+     "telecom": {
+      "legacy": 1395.830994041171,
+      "jesse3": 1367.8989973522257
+     },
+     "hospital": {
+      "legacy": 43.27000003820285,
+      "jesse3": 42.64100021193735
+     },
+     "subway": {
+      "legacy": 273.4570012781769,
+      "jesse3": 254.81599901337177
+     },
+     "water": {
+      "legacy": 74.02400007843971,
+      "jesse3": 71.43900013063103
+     },
+     "fuel": {
+      "legacy": 435.32299705967307,
+      "jesse3": 419.93199737370014
+     }
+    },
+    "flood_seeds": {
+     "legacy": 281.69399958103895,
+     "jesse3": 275.86399952322245
+    },
+    "site_mean_abs_change_96_points": 2.1271224560096793,
+    "site_mean_abs_change_points_per_horizon": [
+     2.1815599777312484,
+     2.1897127532939464,
+     2.0839030825089955,
+     2.1271224560096793
+    ],
+    "sites_up_10pts_96": 18,
+    "sites_down_10pts_96": 154,
+    "joined_power_mean_change_96_points": -3.762810059422858,
+    "split_half_legacy_96_points": 0.5557373936656194,
+    "split_half_jesse3_96_points": 0.524378012036395
+   }
+  },
+  {
+   "storm": "syn2_t33w13_wl3p458",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 8.966000060318038,
+   "his_state_mean_nodes": 2.783,
+   "t3_min_margin": -5.72204589266434e-09,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1550.7759975448716,
+      "jesse3": 1490.740997488494
+     },
+     "24": {
+      "legacy": 2225.228001519805,
+      "jesse3": 2076.910009369836
+     },
+     "48": {
+      "legacy": 2608.901005917345,
+      "jesse3": 2499.221999865724
+     },
+     "96": {
+      "legacy": 3308.1290035410784,
+      "jesse3": 3214.489000992733
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 46.73999995284248,
+      "jesse3": 42.8730000955984
+     },
+     "telecom": {
+      "legacy": 1961.1880004137056,
+      "jesse3": 1930.578001116286
+     },
+     "hospital": {
+      "legacy": 49.58499991893768,
+      "jesse3": 48.893000051379204
+     },
+     "subway": {
+      "legacy": 318.28299823985435,
+      "jesse3": 302.22399963624775
+     },
+     "water": {
+      "legacy": 109.92599976062775,
+      "jesse3": 104.83099995553493
+     },
+     "fuel": {
+      "legacy": 822.4070052551106,
+      "jesse3": 785.0900001376867
+     }
+    },
+    "flood_seeds": {
+     "legacy": 375.84700013918336,
+     "jesse3": 366.8810000788653
+    },
+    "site_mean_abs_change_96_points": 5.344118157625058,
+    "site_mean_abs_change_points_per_horizon": [
+     3.351035104255377,
+     4.336895994156976,
+     4.139704780704012,
+     5.344118157625058
+    ],
+    "sites_up_10pts_96": 340,
+    "sites_down_10pts_96": 1175,
+    "joined_power_mean_change_96_points": -3.2190081489287805,
+    "split_half_legacy_96_points": 0.8651901853033627,
+    "split_half_jesse3_96_points": 1.122356037304518
+   }
+  },
+  {
+   "storm": "syn2_t857w1_wl3p800",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 12.525000035762787,
+   "his_state_mean_nodes": 3.583,
+   "t3_min_margin": -6.437301636186277e-09,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1733.7890067371773,
+      "jesse3": 1674.3249969276367
+     },
+     "24": {
+      "legacy": 2444.9620004047174,
+      "jesse3": 2351.984995324048
+     },
+     "48": {
+      "legacy": 2804.267006746144,
+      "jesse3": 2700.6660044930177
+     },
+     "96": {
+      "legacy": 3443.9480095301988,
+      "jesse3": 3381.4160021942807
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 52.33000003104098,
+      "jesse3": 48.11200016224757
+     },
+     "telecom": {
+      "legacy": 2048.15800564026,
+      "jesse3": 2051.236998225213
+     },
+     "hospital": {
+      "legacy": 51.30500018596649,
+      "jesse3": 51.039000138640404
+     },
+     "subway": {
+      "legacy": 332.2399998367764,
+      "jesse3": 315.4570010432508
+     },
+     "water": {
+      "legacy": 112.38100004196167,
+      "jesse3": 108.81200020760298
+     },
+     "fuel": {
+      "legacy": 847.5340037941933,
+      "jesse3": 806.759002417326
+     }
+    },
+    "flood_seeds": {
+     "legacy": 460.0470005350653,
+     "jesse3": 447.5220004993025
+    },
+    "site_mean_abs_change_96_points": 5.530669399579146,
+    "site_mean_abs_change_points_per_horizon": [
+     3.6048468611142006,
+     3.5604397765413984,
+     4.540282493429397,
+     5.530669399579146
+    ],
+    "sites_up_10pts_96": 886,
+    "sites_down_10pts_96": 820,
+    "joined_power_mean_change_96_points": -3.5322313004535086,
+    "split_half_legacy_96_points": 0.37207513544071763,
+    "split_half_jesse3_96_points": 0.5736482111072606
+   }
+  },
+  {
+   "storm": "syn2_t116w1_wl4p130",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 15.219999862718396,
+   "his_state_mean_nodes": 5.666,
+   "t3_min_margin": -6.914138789282376e-09,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 1904.9730015860405,
+      "jesse3": 1852.9970010322286
+     },
+     "24": {
+      "legacy": 2646.9080070976634,
+      "jesse3": 2655.6460017004283
+     },
+     "48": {
+      "legacy": 2970.9269875846803,
+      "jesse3": 2991.9380135516403
+     },
+     "96": {
+      "legacy": 3640.045988008147,
+      "jesse3": 3751.742015175754
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 61.11200015281793,
+      "jesse3": 61.06900019093882
+     },
+     "telecom": {
+      "legacy": 2168.027001592214,
+      "jesse3": 2260.363003028906
+     },
+     "hospital": {
+      "legacy": 52.587999910116196,
+      "jesse3": 53.02400004863739
+     },
+     "subway": {
+      "legacy": 343.9079984095879,
+      "jesse3": 331.5670002726838
+     },
+     "water": {
+      "legacy": 119.00399997830391,
+      "jesse3": 120.81099992990494
+     },
+     "fuel": {
+      "legacy": 895.406987965107,
+      "jesse3": 924.9080117046833
+     }
+    },
+    "flood_seeds": {
+     "legacy": 537.6579998059897,
+     "jesse3": 522.4379999432713
+    },
+    "site_mean_abs_change_96_points": 3.3513075915196486,
+    "site_mean_abs_change_points_per_horizon": [
+     4.208024320436788,
+     2.8723476938978814,
+     2.8352908974010758,
+     3.3513075915196486
+    ],
+    "sites_up_10pts_96": 909,
+    "sites_down_10pts_96": 69,
+    "joined_power_mean_change_96_points": -0.08925617102933817,
+    "split_half_legacy_96_points": 0.2814959837622968,
+    "split_half_jesse3_96_points": 0.5333974411653701
+   }
+  },
+  {
+   "storm": "syn2_t198w16_wl4p722",
+   "pass": true,
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "n_runs": 1000,
+   "legacy_n_runs": 1000,
+   "seed_source": "initial_failures",
+   "seed_sites_differing_outside_join": 0,
+   "seed_max_diff_outside_join": 0.0,
+   "seed_share_at_joined_legacy": 18.23000006878283,
+   "his_state_mean_nodes": 9.355,
+   "t3_min_margin": -1.358985901589449e-08,
+   "compare": {
+    "failed_by": {
+     "6": {
+      "legacy": 2190.7840017458657,
+      "jesse3": 2202.2039984598523
+     },
+     "24": {
+      "legacy": 2905.784996395232,
+      "jesse3": 2957.3579895433504
+     },
+     "48": {
+      "legacy": 3163.3020150472876,
+      "jesse3": 3259.8819898727816
+     },
+     "96": {
+      "legacy": 3749.1330127471592,
+      "jesse3": 3910.6019905939465
+     }
+    },
+    "by_system_96": {
+     "power": {
+      "legacy": 67.21300009533297,
+      "jesse3": 69.4480000406038
+     },
+     "telecom": {
+      "legacy": 2243.134002015344,
+      "jesse3": 2357.67099954898
+     },
+     "hospital": {
+      "legacy": 53.01900002360344,
+      "jesse3": 53.63999991118908
+     },
+     "subway": {
+      "legacy": 364.7299997257069,
+      "jesse3": 360.5470002088696
+     },
+     "water": {
+      "legacy": 121.4140001325868,
+      "jesse3": 123.5660000294447
+     },
+     "fuel": {
+      "legacy": 899.6230107545853,
+      "jesse3": 945.7299908548594
+     }
+    },
+    "flood_seeds": {
+     "legacy": 660.354000729043,
+     "jesse3": 642.1240006602602
+    },
+    "site_mean_abs_change_96_points": 3.3003855080326145,
+    "site_mean_abs_change_points_per_horizon": [
+     4.513561254114784,
+     2.177965028345695,
+     2.571144606495855,
+     3.3003855080326145
+    ],
+    "sites_up_10pts_96": 913,
+    "sites_down_10pts_96": 60,
+    "joined_power_mean_change_96_points": 1.7297520241623145,
+    "split_half_legacy_96_points": 0.25719789255803827,
+    "split_half_jesse3_96_points": 0.6041408916063938
+   }
+  }
+ ],
+ "elapsed_s": 1560.7
+}

@@ -122,6 +122,8 @@ def pair(storm, leg_path, jes_path, horizons=None, pairing_check=False, require_
         i = pos[nid]; in_state = np.array([nid in x.dead_nodes for x in st])
         out["nodes"][nid] = {"depth_m": float(depth[storm][i]), "legacy_rule_probability": float(p[i]),
                              "legacy_down_by_6": float((TL[:, i] <= 6).mean()), "legacy_down_by_96": float((TL[:, i] <= 96).mean()),
+                             # share of runs with a failure hour at or before 0: a flood seed in static records; in arrival
+                             # records (hours relative to the peak, negative before it) it means down at or before the peak
                              "legacy_flood_seed": float((TL[:, i] <= 0).mean()),
                              "jesse3_down_by_6": float((TJ[:, i] <= 6).mean()), "jesse3_down_by_96": float((TJ[:, i] <= 96).mean()),
                              "jesse3_in_his_state": float(in_state.mean()), "jesse3_down_by_6_not_in_his_state": float(((TJ[:, i] <= 6) & ~in_state).mean())}

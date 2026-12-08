@@ -1,0 +1,85 @@
+== 2026-12-07 20:32:44 commit dcafc0e | gates 25927646, smoke 25927647, production 25927648
+-- job 25927646:       1 COMPLETED 
+-- job 25927647:       9 COMPLETED 
+-- job 25927648:     142 COMPLETED 
+-- gates:
+G1 tanmay_v1: PASS - 12425 storm-node pairs x 3 snapshots, 0 differ from his counts; 265,999 node failures at the peak
+G1 tanmay_v1_njnet: PASS - 12425 storm-node pairs x 3 snapshots, 0 differ from his counts; 265,767 node failures at the peak
+G2: PASS - library 71 storms, depth tables 71, timing table 71; only in library [], only in depth tables []
+G2b: PASS - storms whose peak is under 12 h after onset: 19, under 6 h: 5; storms with a power failure stamped before onset: none
+G3: PASS - 121 of 203 power nodes joined (101 not external, 20 external), 116 of his nodes used; power nodes the legacy rule can fail outside the join: none
+G6: PASS - config power_coupling.enabled=False library=peak_only, allow_power_coupling false in both dynamic configs: True, engine source 10bb809b8201
+G4 static: PASS - syn_ts_605_5_3p7563, 3 runs: legacy arm of the new wrapper equals gissr48_label_run_v1.py record for record: True
+G4 arrival: PASS - syn_ts_605_5_3p7563, 3 runs: legacy arm of the new wrapper equals gissr48_label_run_v1.py record for record: True
+G5: PASS - syn_ts_605_5_3p7563, 3 runs: coupled static_peak reproduces the coupled static run record for record: True
+WEEK 36 GATES: PASS
+-- smoke: 9 of 9 tasks ok
+LABEL RUN OK: syn_ts_156_15_1p066 mode=static power=jesse3 runs=20 | 1.25 s per run | mean failed by peak + 96 h 1465.7 | Jesse's state: 0.00 covered power nodes out per run
+LABEL RUN OK: syn2_t198w16_wl4p722 mode=arrival power=jesse3 runs=20 | 1.81 s per run | mean failed by peak + 96 h 3896.1 | Jesse's state: 10.00 covered power nodes out per run
+LABEL RUN OK: syn_ts_192_15_2p5752 mode=static power=jesse3 runs=20 | 1.25 s per run | mean failed by peak + 96 h 1733.5 | Jesse's state: 0.05 covered power nodes out per run
+LABEL RUN OK: geoclaw_2080 mode=static power=jesse3 runs=20 | 0.83 s per run | mean failed by peak + 96 h 2659.6 | Jesse's state: 6.30 covered power nodes out per run
+LABEL RUN OK: syn2_t25w17_wl2p408 mode=static power=jesse3 runs=20 | 1.71 s per run | mean failed by peak + 96 h 1231.2 | Jesse's state: 0.00 covered power nodes out per run
+LABEL RUN OK: syn2_t198w16_wl4p722 mode=static power=jesse3 runs=20 | 0.79 s per run | mean failed by peak + 96 h 2841.2 | Jesse's state: 10.00 covered power nodes out per run
+LABEL RUN OK: syn_ts_156_15_1p066 mode=arrival power=jesse3 runs=20 | 1.35 s per run | mean failed by peak + 96 h 1515.2 | Jesse's state: 0.00 covered power nodes out per run
+LABEL RUN OK: syn_ts_192_15_2p5752 mode=arrival power=jesse3 runs=20 | 2.06 s per run | mean failed by peak + 96 h 1972.3 | Jesse's state: 0.05 covered power nodes out per run
+LABEL RUN OK: geoclaw_2080 mode=arrival power=jesse3 runs=20 | 1.26 s per run | mean failed by peak + 96 h 3881.5 | Jesse's state: 6.30 covered power nodes out per run
+-- production: 142 of 142 tasks ok (static 71, arrival 71)
+-- result files: static 71, arrival 71 (71 each when done)
+-- problems (first 12 lines):
+== second chain | campaign table 25934151, targets 25934152, training smoke 25934153, training 25934154, audit 25934155
+-- job 25934151:       2 COMPLETED 
+-- job 25934152:       2 COMPLETED 
+-- job 25934153:       2 COMPLETED 
+-- job 25934154:       4 COMPLETED 
+-- job 25934155:       8 COMPLETED 
+-- campaign table:
+sum over storms of mean failed sites: by 6 h 45,069 -> 36,214 (-19.6%), by 24 h 72,242 -> 70,321 (-2.7%), by 48 h 84,669 -> 78,463 (-7.3%), by 96 h 118,282 -> 119,890 (+1.4%)
+paired, all storms: by 6 h -19.6% +- 0.3%, by 96 h +1.4% +- 0.6%
+pairing: 71,000 of 71,000 runs have identical flood seeds outside the join
+CAMPAIGN TABLE OK (static, 71 storms, 1000 runs)
+sum over storms of mean failed sites: by 0 h 62,635 -> 57,993 (-7.4%), by 6 h 77,559 -> 74,367 (-4.1%), by 24 h 105,296 -> 102,275 (-2.9%), by 48 h 122,339 -> 119,851 (-2.0%), by 96 h 154,535 -> 154,019 (-0.3%), by 144 h 164,171 -> 163,392 (-0.5%), by 240 h 170,771 -> 169,704 (-0.6%), by 360 h 171,988 -> 170,762 (-0.7%)
+paired, all storms: by 6 h -4.1% +- 0.4%, by 96 h -0.3% +- 0.4%
+pairing: 71,000 of 71,000 runs have identical flood seeds outside the join
+CAMPAIGN TABLE OK (arrival, 71 storms, 1000 runs)
+-- targets:
+sum over 70 storms of mean failed sites, previous labels -> his layer: by 6 h 44,977 -> 36,123 (-19.7%), by 24 h 72,131 -> 70,211 (-2.7%), by 48 h 84,551 -> 78,345 (-7.3%), by 96 h 118,155 -> 119,764 (+1.4%)
+TARGETS PASSED (70 storms, label mode static)
+sum over 70 storms of mean failed sites, previous labels -> his layer: by 6 h 77,463 -> 74,270 (-4.1%), by 24 h 105,182 -> 102,161 (-2.9%), by 48 h 122,218 -> 119,729 (-2.0%), by 96 h 154,406 -> 153,890 (-0.3%)
+TARGETS PASSED (70 storms, label mode arrival)
+-- training smoke: 2 of 2 done
+-- training: 4 of 4 done
+head at best epoch: {'power': (5.7869, 0.1144), 'telecom': (0.3009, 0.5994), 'hospital': (0.6045, 0.5091), 'subway': (0.0996, 0.3988), 'water': (0.501, 0.4997), 'fuel': (0.4964, 0.5941)}
+done: 531 epochs (early stop), best epoch 480, best val 0.08630, 1133s
+head at best epoch: {'power': (5.4227, 0.1278), 'telecom': (0.2997, 0.5979), 'hospital': (0.6076, 0.5074), 'subway': (0.0994, 0.3961), 'water': (0.5005, 0.4947), 'fuel': (0.4976, 0.5964)}
+done: 346 epochs (early stop), best epoch 295, best val 0.12831, 873s
+head at best epoch: {'power': (9.5684, 0.2339), 'telecom': (0.3001, 0.6011), 'hospital': (0.6117, 0.5123), 'subway': (0.0994, 0.4003), 'water': (0.4998, 0.5022), 'fuel': (0.4979, 0.5964)}
+done: 441 epochs (early stop), best epoch 390, best val 0.08644, 1218s
+head at best epoch: {'power': (8.6836, 0.2757), 'telecom': (0.3016, 0.5983), 'hospital': (0.6058, 0.5087), 'subway': (0.0992, 0.3965), 'water': (0.4972, 0.4971), 'fuel': (0.4988, 0.5922)}
+done: 277 epochs (early stop), best epoch 226, best val 0.12928, 612s
+-- audit: 8 of 8 ok
+task=0 kind=retrained expect=all name=e2e_a1a_lognormal_l1_static_plain_s1 cell=static_plain
+13-storm mean error at 96 h: all sites 1.720 points, joined power nodes 2.801 points; two halves of the simulator 0.560 points
+SURROGATE AUDIT OK (all): static_plain seed 1 -> /scratch/tj2587/results/gnn_jesse3_numbers_v1/retrained_e2e_a1a_lognormal_l1_static_plain_s1.json
+task=1 kind=retrained expect=all name=e2e_a1a_lognormal_l1_arrival_timing_s1 cell=arrival_timing
+13-storm mean error at 96 h: all sites 3.133 points, joined power nodes 4.105 points; two halves of the simulator 0.588 points
+SURROGATE AUDIT OK (all): arrival_timing seed 1 -> /scratch/tj2587/results/gnn_jesse3_numbers_v1/retrained_e2e_a1a_lognormal_l1_arrival_timing_s1.json
+task=2 kind=retrained expect=all name=e2e_a1a_lognormal_l1_static_plain_s2 cell=static_plain
+13-storm mean error at 96 h: all sites 1.767 points, joined power nodes 2.651 points; two halves of the simulator 0.560 points
+SURROGATE AUDIT OK (all): static_plain seed 2 -> /scratch/tj2587/results/gnn_jesse3_numbers_v1/retrained_e2e_a1a_lognormal_l1_static_plain_s2.json
+task=3 kind=retrained expect=all name=e2e_a1a_lognormal_l1_arrival_timing_s2 cell=arrival_timing
+13-storm mean error at 96 h: all sites 3.179 points, joined power nodes 4.369 points; two halves of the simulator 0.588 points
+SURROGATE AUDIT OK (all): arrival_timing seed 2 -> /scratch/tj2587/results/gnn_jesse3_numbers_v1/retrained_e2e_a1a_lognormal_l1_arrival_timing_s2.json
+task=4 kind=asis expect=cross name=e2e_a1a_lognormal_l1_static_plain_s1 cell=static_plain
+13-storm mean error at 96 h: all sites 4.401 points, joined power nodes 9.110 points; two halves of the simulator 0.560 points
+SURROGATE AUDIT OK (cross): static_plain seed 1 -> /scratch/tj2587/results/gnn_jesse3_numbers_v1/asis_e2e_a1a_lognormal_l1_static_plain_s1.json
+task=5 kind=asis expect=cross name=e2e_a1a_lognormal_l1_arrival_timing_s1 cell=arrival_timing
+13-storm mean error at 96 h: all sites 4.717 points, joined power nodes 7.130 points; two halves of the simulator 0.588 points
+SURROGATE AUDIT OK (cross): arrival_timing seed 1 -> /scratch/tj2587/results/gnn_jesse3_numbers_v1/asis_e2e_a1a_lognormal_l1_arrival_timing_s1.json
+task=6 kind=asis expect=cross name=e2e_a1a_lognormal_l1_static_plain_s2 cell=static_plain
+13-storm mean error at 96 h: all sites 4.294 points, joined power nodes 8.510 points; two halves of the simulator 0.560 points
+SURROGATE AUDIT OK (cross): static_plain seed 2 -> /scratch/tj2587/results/gnn_jesse3_numbers_v1/asis_e2e_a1a_lognormal_l1_static_plain_s2.json
+task=7 kind=asis expect=cross name=e2e_a1a_lognormal_l1_arrival_timing_s2 cell=arrival_timing
+13-storm mean error at 96 h: all sites 4.595 points, joined power nodes 6.557 points; two halves of the simulator 0.588 points
+SURROGATE AUDIT OK (cross): arrival_timing seed 2 -> /scratch/tj2587/results/gnn_jesse3_numbers_v1/asis_e2e_a1a_lognormal_l1_arrival_timing_s2.json
+-- problems, second chain (first 12 lines):
+-- queue: 0 of your jobs or tasks in the queue
